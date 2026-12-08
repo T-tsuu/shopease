@@ -273,8 +273,8 @@ ul { margin: 0; padding-left: 20px; }
 /* --------------------------------------------------------------------------
    Hero
    -------------------------------------------------------------------------- */
-.hero { position: relative; padding: 170px 0 90px; min-height: 100vh; display: flex; align-items: center; }
-.hero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; width: 100%; }
+.hero { position: relative; padding: 170px clamp(24px, 4vw, 64px) 90px; min-height: 100vh; display: flex; align-items: center; }
+.hero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; max-width: 1200px; margin-inline: auto; }
 .hero__copy { position: relative; z-index: 2; }
 .hero__title { font-size: clamp(3rem, 6.4vw, 5.6rem); line-height: .98; letter-spacing: -.055em; margin: 22px 0 24px; font-weight: 700; }
 .hero__lead { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.12rem); max-width: 520px; }
@@ -621,7 +621,7 @@ ul { margin: 0; padding-left: 20px; }
     .nav__dropdown.is-open .nav__menu { display: grid; }
     .hero__grid { grid-template-columns: 1fr; gap: 10px; }
     .hero__stage { height: 460px; order: -1; }
-    .hero { padding-top: 130px; }
+    .hero { padding-top: 130px; padding-inline: 0; }
     .shop-layout { grid-template-columns: 1fr; }
     .filters { position: static; }
     .pdp__grid { grid-template-columns: 1fr; }
