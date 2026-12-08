@@ -1,0 +1,8 @@
+kind: wasmer.io/App.v0
+owner: t-tsuu
+name: shopease
+package: .
+description: ShopEase — a lightweight e-commerce experience in PHP
+scaling:
+  mode: single_concurrency
+app_id: da_KD4Iat7Ukw9j

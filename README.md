@@ -22,6 +22,21 @@ php -S 127.0.0.1:8000
 ```
 `includes/db.php` tente TLS puis se replie sur une connexion simple. Aucun secret n'est écrit dans le code.
 
+### Option C — Wasmer Edge (déploiement en production)
+
+Site déployé : **https://shopease.wasmer.app**
+
+Les fichiers `wasmer.toml` (package PHP/WASI) et `app.yaml` (app Edge) sont à la racine. Pour redéployer :
+
+```bash
+W=/c/Users/dell/.wasmer/bin/wasmer.exe   # ou `wasmer` si le CLI est dans le PATH
+MSYS2_ARG_CONV_EXCL='*' "$W" deploy --publish-package --non-interactive
+```
+
+Les identifiants TiDB sont stockés comme *secrets* Wasmer (`TIDB_HOST`, `TIDB_PORT`, `TIDB_USERNAME`, `TIDB_PASSWORD`, `SHOPEASE_DB`) — jamais dans le dépôt. Si la base TiDB est nouvelle, autoriser les IP de sortie de Wasmer Edge dans l'allow-list du cluster TiDB Cloud.
+
+Note : éviter de changer `locality.regions` sur une app existante (une région obsolète peut empêcher le démarrage de l'instance) ; en cas de doute, supprimer et recréer l'app avec `wasmer app delete shopease` puis redéployer.
+
 ## Fonctionnalités
 
 - Accueil avec hero animé, catégories, sélection et nouveautés
