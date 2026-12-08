@@ -11,8 +11,11 @@
     const csrf = () => qs('meta[name="csrf-token"]')?.content || '';
 
     async function postJSON(url, data) {
-        const body = new FormData();
-        Object.entries(data || {}).forEach(([k, v]) => body.append(k, v));
+        // Accept either a FormData (forms) or a plain object (small AJAX calls).
+        const body = data instanceof FormData ? data : new FormData();
+        if (!(data instanceof FormData)) {
+            Object.entries(data || {}).forEach(([k, v]) => body.append(k, v));
+        }
         const response = await fetch(url, {
             method: 'POST',
             body,
