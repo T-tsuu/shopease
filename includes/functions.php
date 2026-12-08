@@ -489,6 +489,44 @@ function wishlist_toggle(int $productId): array
     return ['ok' => true, 'active' => true, 'message' => 'Ajouté aux favoris.'];
 }
 
+/** Products currently in the session wishlist, in the order they were added. */
+function wishlist_items(): array
+{
+    if (empty($_SESSION['wishlist'])) {
+        return [];
+    }
+    $ids = array_map('intval', array_keys($_SESSION['wishlist']));
+    $placeholders = implode(',', array_fill(0, count($ids), '?'));
+    $stmt = db()->prepare(
+        "SELECT p.*, c.name AS category_name, c.slug AS category_slug, c.accent AS category_accent
+         FROM products p JOIN categories c ON c.id = p.category_id
+         WHERE p.id IN ({$placeholders}) AND p.is_active = 1"
+    );
+    $stmt->execute($ids);
+
+    $byId = [];
+    foreach ($stmt->fetchAll() as $product) {
+        $byId[(int) $product['id']] = $product;
+    }
+    $items = [];
+    foreach ($ids as $id) {
+        if (isset($byId[$id])) {
+            $items[] = $byId[$id];
+        }
+    }
+    return $items;
+}
+
+function wishlist_empty_html(): string
+{
+    return '<div class="empty-state glass" style="grid-column:1/-1;padding:70px 20px">'
+        . icon('heart', '', 42)
+        . '<h2 style="margin:18px 0 8px">Aucun favori pour le moment</h2>'
+        . '<p>Touchez le cœur sur un produit pour le retrouver ici plus tard.</p>'
+        . '<a class="btn btn--primary btn--sm" href="' . url('shop.php') . '" style="margin-top:22px">Explorer la boutique ' . icon('arrow-right', '', 16) . '</a>'
+        . '</div>';
+}
+
 /* --------------------------------------------------------------------------
    Authentication
    -------------------------------------------------------------------------- */

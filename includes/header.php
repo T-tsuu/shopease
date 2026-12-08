@@ -68,6 +68,10 @@ $user       = current_user();
                 <?= icon('user', '', 20) ?>
                 <?php if ($user): ?><span class="online-dot" aria-hidden="true"></span><?php endif; ?>
             </a>
+            <a class="icon-btn icon-btn--wishlist" href="<?= url('wishlist.php') ?>" aria-label="Mes favoris"<?= nav_active('wishlist.php') ? ' data-active="true"' : '' ?>>
+                <?= icon('heart', '', 20) ?>
+                <span class="cart-badge wishlist-badge" data-wishlist-count><?= count($_SESSION['wishlist'] ?? []) ?></span>
+            </a>
             <button type="button" class="icon-btn icon-btn--cart" data-cart-open aria-label="Ouvrir le panier">
                 <?= icon('cart', '', 20) ?>
                 <span class="cart-badge" data-cart-count><?= cart_count() ?></span>

@@ -194,8 +194,9 @@
         const btn = e.target.closest('[data-wish]');
         if (!btn) return;
         try {
-            const data = await postJSON('wishlist.php', { id: btn.dataset.wish });
+            const data = await postJSON('wishlist-toggle.php', { id: btn.dataset.wish });
             if (!data.ok) { toast(data.message || 'Erreur.', 'error'); return; }
+            qsa('[data-wishlist-count]').forEach(el => { el.textContent = data.count ?? 0; });
             qsa('[data-wish="' + btn.dataset.wish + '"]').forEach(b => {
                 b.classList.toggle('is-active', data.active);
                 if (b.classList.contains('wish-toggle')) {
@@ -204,6 +205,22 @@
                         : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 5.6a5.3 5.3 0 0 0-7.5 0L12 6.9l-1.3-1.3a5.3 5.3 0 0 0-7.5 7.5L12 21l8.8-7.9a5.3 5.3 0 0 0 0-7.5Z"/></svg> Ajouter aux favoris');
                 }
             });
+            toast(data.message);
+        } catch (err) {
+            toast('Impossible de contacter le serveur.', 'error');
+        }
+    });
+
+    const clearWish = qs('[data-wishlist-clear]');
+    clearWish?.addEventListener('click', async () => {
+        try {
+            const data = await postJSON('wishlist-toggle.php', { clear: 1 });
+            if (!data.ok) { toast(data.message || 'Erreur.', 'error'); return; }
+            qsa('[data-wishlist-count]').forEach(el => { el.textContent = '0'; });
+            qsa('[data-wish]').forEach(b => b.classList.remove('is-active'));
+            const grid = qs('#wishlistGrid');
+            if (grid && data.empty_html) grid.innerHTML = data.empty_html;
+            clearWish.hidden = true;
             toast(data.message);
         } catch (err) {
             toast('Impossible de contacter le serveur.', 'error');

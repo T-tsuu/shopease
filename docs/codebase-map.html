@@ -164,7 +164,7 @@
       <div class="flow-node glass"><span class="ico">✨</span><b>HTML + CSS/JS</b><small>glass UI + GSAP</small></div>
     </div>
     <div class="flow-note glass">
-      <strong>Second path (AJAX):</strong> <code>app.js</code> sends <code>fetch()</code> to <code>add-to-cart.php</code>, <code>update-cart.php</code>, <code>wishlist.php</code> or <code>newsletter.php</code>. They return JSON, and JS updates the drawer, badges and toasts without reloading.
+      <strong>Second path (AJAX):</strong> <code>app.js</code> sends <code>fetch()</code> to <code>add-to-cart.php</code>, <code>update-cart.php</code>, <code>wishlist-toggle.php</code> or <code>newsletter.php</code>. They return JSON, and JS updates the drawer, badges and toasts without reloading.
       The cart, wishlist, flash messages, CSRF token and logged-in user all live in <code>$_SESSION</code>, started in <code>includes/config.php</code>.
     </div>
   </section>
@@ -244,8 +244,10 @@ const FILES = [
    syms:['csrf_valid_header()','cart_add()','cart_totals_payload()'], when:'Change what happens when a product is added.'},
   {id:'update', kind:'api', color:'var(--cyan)', name:'update-cart.php', role:'JSON endpoint for quantity +/- and removal from the drawer or cart page.',
    syms:['cart_update()','cart_remove()'], when:'Change quantity limits or removal behaviour.'},
-  {id:'wish', kind:'api', color:'var(--cyan)', name:'wishlist.php', role:'JSON endpoint toggling a product ID in the session wishlist.',
-   syms:['wishlist_toggle()'], when:'Change favourite behaviour.'},
+  {id:'wishlist', kind:'page', color:'var(--violet)', name:'wishlist.php', role:'Favourites page: lists the session wishlist with product cards, a count and a clear-all action.',
+   syms:['wishlist_items()','wishlist_empty_html()','render_product_card()'], when:'Change the favourites page layout or its empty state.'},
+  {id:'wish', kind:'api', color:'var(--cyan)', name:'wishlist-toggle.php', role:'JSON endpoint toggling a product in the session wishlist, clearing it, and returning the updated count.',
+   syms:['wishlist_toggle()','wishlist_empty_html()'], when:'Change favourite behaviour or badge counts.'},
   {id:'news', kind:'api', color:'var(--cyan)', name:'newsletter.php', role:'JSON endpoint validating an e-mail and inserting it with INSERT IGNORE (no duplicates).',
    syms:['INSERT IGNORE'], when:'Change newsletter validation or response message.'},
 
@@ -294,6 +296,7 @@ const RECIPES = [
   ['Animations and scroll effects','assets/js/app.js + style.css','ScrollTrigger, @keyframes','js'],
   ['Database connection / credentials','includes/db.php + Wasmer secrets','env(), db(), getenv()','db'],
   ['Contact form / FAQ','contact.php','contact_messages, .faq-item','contact'],
+  ['Favourites page / heart buttons','wishlist.php + wishlist-toggle.php + app.js','wishlist_items(), data-wish','wishlist'],
   ['Newsletter signup','newsletter.php + includes/footer.php','INSERT IGNORE, .newsletter-form','news'],
   ['Deploy / PHP version / start command','wasmer.toml + app.yaml','main-args, scaling.mode','wasmer'],
   ['Run instructions / demo account','README.md','Option A / B / C','readme']

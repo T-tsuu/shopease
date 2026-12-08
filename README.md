@@ -49,7 +49,8 @@ Ouvrez [`docs/codebase-map.html`](docs/codebase-map.html) dans un navigateur : c
 - Panier ajax (ajout, quantités, suppression), code promo `SHOPEASE10` (-10 %)
 - Prix affichés en **DZD** (conversion des prix initiaux en MAD au taux 1 MAD ≈ 13,5 DZD)
 - Commande : formulaire validé, transaction SQL, confirmation par e-mail simulée
-- Comptes clients : inscription, connexion, historique de commandes, favoris
+- Comptes clients : inscription, connexion, historique de commandes
+- Favoris : bouton cœur sur chaque produit et page dédiée `wishlist.php` (favoris conservés en session)
 - Contact (messages enregistrés en base), FAQ, newsletter, page À propos
 
 **Compte de démonstration :** `demo@shopease.ma` / `password`
@@ -59,9 +60,9 @@ Ouvrez [`docs/codebase-map.html`](docs/codebase-map.html) dans un navigateur : c
 ```
 index.php, shop.php, product.php, cart.php, checkout.php,
 order-confirmation.php, login.php, register.php, logout.php,
-account.php, contact.php, about.php        → pages (PHP)
+account.php, wishlist.php, contact.php, about.php  → pages (PHP)
 add-to-cart.php, update-cart.php,
-wishlist.php, newsletter.php               → endpoints JSON
+wishlist-toggle.php, newsletter.php        → endpoints JSON
 includes/config.php, db.php, functions.php,
 header.php, footer.php                     → noyau réutilisable
 assets/css/style.css                       → design system

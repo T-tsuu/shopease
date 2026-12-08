@@ -20,6 +20,7 @@
             <h3>Explorer</h3>
             <a href="<?= url() ?>">Accueil</a>
             <a href="<?= url('shop.php') ?>">Toute la boutique</a>
+            <a href="<?= url('wishlist.php') ?>">Mes favoris</a>
             <a href="<?= url('shop.php?sale=1') ?>">Promotions</a>
             <a href="<?= url('about.php') ?>">Notre histoire</a>
             <a href="<?= url('contact.php') ?>">Nous contacter</a>
