@@ -17,7 +17,7 @@ include __DIR__ . '/includes/header.php';
 <section class="hero">
     <div class="container hero__grid">
         <div class="hero__copy">
-            <span class="eyebrow">Nouvelle collection · Livraison offerte dès 499 DH</span>
+            <span class="eyebrow">Nouvelle collection · Livraison offerte dès <?= money(FREE_SHIPPING_THRESHOLD) ?></span>
             <h1 class="hero__title">Le shopping,<br><span class="gradient-text">en apesanteur.</span></h1>
             <p class="hero__lead">Des objets choisis pour leur design et leur utilité. Une boutique fluide, légère et pensée pour ceux qui aiment aller à l'essentiel.</p>
             <div class="hero__actions">
@@ -131,7 +131,7 @@ include __DIR__ . '/includes/header.php';
             <div class="site-bg__orb site-bg__orb--1" aria-hidden="true" style="top:-180px;right:-80px"></div>
             <span class="eyebrow">Livraison offerte</span>
             <h2 style="font-size:clamp(1.8rem,4vw,3rem);margin:16px 0 12px">Encore un petit geste pour <span class="gradient-text">vous simplifier la vie</span></h2>
-            <p style="color:var(--muted);max-width:620px;margin:0 auto 28px">Dès 499 DH d'achat, la livraison est pour nous. Retours faciles sous 14 jours et paiement sécurisé à chaque commande.</p>
+            <p style="color:var(--muted);max-width:620px;margin:0 auto 28px">Dès <?= money(FREE_SHIPPING_THRESHOLD) ?> d'achat, la livraison est pour nous. Retours faciles sous 14 jours et paiement sécurisé à chaque commande.</p>
             <a class="btn btn--primary" href="<?= url('shop.php') ?>">Je découvre <?= icon('arrow-right', '', 17) ?></a>
         </div>
     </div>

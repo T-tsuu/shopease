@@ -82,10 +82,10 @@ $withoutPrices = function () use ($queryParams): string {
             </div>
 
             <div class="filter-group">
-                <div class="filter-group__title">Prix (DH)</div>
+                <div class="filter-group__title">Prix (DZD)</div>
                 <div class="price-fields">
-                    <label>Min<input type="number" name="min" min="0" step="50" value="<?= $minPrice !== '' ? e($minPrice) : '' ?>" placeholder="0"></label>
-                    <label>Max<input type="number" name="max" min="0" step="50" value="<?= $maxPrice !== '' ? e($maxPrice) : '' ?>" placeholder="3000"></label>
+                    <label>Min<input type="number" name="min" min="0" step="500" value="<?= $minPrice !== '' ? e($minPrice) : '' ?>" placeholder="0"></label>
+                    <label>Max<input type="number" name="max" min="0" step="500" value="<?= $maxPrice !== '' ? e($maxPrice) : '' ?>" placeholder="40000"></label>
                 </div>
             </div>
 
@@ -131,7 +131,7 @@ $withoutPrices = function () use ($queryParams): string {
                 <?php if ($activeCategory): ?><a class="filter-chip" href="<?= e($without('category')) ?>"><?= e($activeCategory['name']) ?> <?= icon('close', '', 12) ?></a><?php endif; ?>
                 <?php if ($search !== ''): ?><a class="filter-chip" href="<?= e($without('q')) ?>">« <?= e($search) ?> » <?= icon('close', '', 12) ?></a><?php endif; ?>
                 <?php if ($sale): ?><a class="filter-chip" href="<?= e($without('sale')) ?>">En promotion <?= icon('close', '', 12) ?></a><?php endif; ?>
-                <?php if ($minPrice !== '' || $maxPrice !== ''): ?><a class="filter-chip" href="<?= e($withoutPrices()) ?>"><?= e($minPrice) ?> – <?= e($maxPrice) ?> DH <?= icon('close', '', 12) ?></a><?php endif; ?>
+                <?php if ($minPrice !== '' || $maxPrice !== ''): ?><a class="filter-chip" href="<?= e($withoutPrices()) ?>"><?= e($minPrice) ?> – <?= e($maxPrice) ?> DZD <?= icon('close', '', 12) ?></a><?php endif; ?>
             </div>
         <?php endif; ?>
 

@@ -253,7 +253,7 @@ const FILES = [
    syms:['url()','asset()','CSRF_TOKEN','FREE_SHIPPING_THRESHOLD','PRODUCTS_PER_PAGE'], when:'Change base paths, shipping threshold, page size or session/CSRF setup.'},
   {id:'db', kind:'core', color:'var(--violet)', name:'includes/db.php', role:'PDO connection singleton. Uses local XAMPP defaults, or TIDB_* environment variables with a TLS attempt and plain fallback.',
    syms:['env()','db()'], when:'Change database connection logic, host/port defaults or SSL handling.'},
-  {id:'functions', kind:'core', color:'var(--violet)', name:'includes/functions.php', role:'The engine room: escaping, money format, icons, product queries, cart maths, wishlist, authentication, flash messages and reusable HTML fragments.',
+  {id:'functions', kind:'core', color:'var(--violet)', name:'includes/functions.php', role:'The engine room: escaping, DZD money format, icons, product queries, cart maths, wishlist, authentication, flash messages and reusable HTML fragments.',
    syms:['e()','money()','product_img()','icon()','get_products()','cart_items()','cart_totals()','render_product_card()','render_pagination()'], when:'Change shared business logic, product queries, cart maths or the product card markup.'},
   {id:'header', kind:'core', color:'var(--violet)', name:'includes/header.php', role:'Shared <head>, navbar, category dropdown, search overlay, cart drawer, toast stack and flash rendering. Included by every page.',
    syms:['take_flashes()','cart_items_html()'], when:'Change navigation, logo, search overlay, cart drawer or global metadata.'},

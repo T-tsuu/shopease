@@ -111,7 +111,7 @@ include __DIR__ . '/includes/header.php';
             </div>
 
             <div class="benefits">
-                <div class="benefit"><?= icon('truck', '', 20) ?> Livraison offerte dès 499 DH</div>
+                <div class="benefit"><?= icon('truck', '', 20) ?> Livraison offerte dès <?= money(FREE_SHIPPING_THRESHOLD) ?></div>
                 <div class="benefit"><?= icon('refresh', '', 20) ?> Retour sous 14 jours</div>
                 <div class="benefit"><?= icon('shield', '', 20) ?> Paiement sécurisé</div>
             </div>

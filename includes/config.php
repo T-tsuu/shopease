@@ -21,8 +21,8 @@ define('BASE_URL', rtrim($scriptDir, '/'));
 
 define('SITE_NAME', 'ShopEase');
 define('SITE_TAGLINE', 'Le shopping, en apesanteur.');
-define('FREE_SHIPPING_THRESHOLD', 499.0);
-define('STANDARD_SHIPPING_FEE', 29.0);
+define('FREE_SHIPPING_THRESHOLD', 6737.0); // ~499 MAD × 13.5, in DZD
+define('STANDARD_SHIPPING_FEE', 392.0);    // ~29 MAD × 13.5, in DZD
 define('PRODUCTS_PER_PAGE', 9);
 
 if (empty($_SESSION['_csrf_token'])) {

@@ -14,7 +14,7 @@ function e($value): string
 
 function money($value): string
 {
-    return number_format((float) $value, 2, ',', ' ') . ' DH';
+    return number_format((float) $value, 0, ',', ' ') . ' DZD';
 }
 
 function product_img(string $url, int $width = 900): string
@@ -386,8 +386,8 @@ function cart_totals(): array
 {
     $subtotal = cart_subtotal();
     $rate = (float) ($_SESSION['promo_rate'] ?? 0);
-    $discount = round($subtotal * $rate, 2);
-    $afterDiscount = max(0.0, round($subtotal - $discount, 2));
+    $discount = round($subtotal * $rate, 0);
+    $afterDiscount = max(0.0, round($subtotal - $discount, 0));
     $shipping = ($afterDiscount > 0 && $afterDiscount < FREE_SHIPPING_THRESHOLD)
         ? STANDARD_SHIPPING_FEE : 0.0;
 
@@ -395,7 +395,7 @@ function cart_totals(): array
         'subtotal'  => $subtotal,
         'discount'  => $discount,
         'shipping'  => $shipping,
-        'total'     => round($afterDiscount + $shipping, 2),
+        'total'     => round($afterDiscount + $shipping, 0),
         'free_left' => max(0.0, round(FREE_SHIPPING_THRESHOLD - $afterDiscount, 2)),
         'promo'     => $_SESSION['promo_code'] ?? null,
     ];

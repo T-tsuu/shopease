@@ -47,6 +47,7 @@ Ouvrez [`docs/codebase-map.html`](docs/codebase-map.html) dans un navigateur : c
 - Boutique : recherche, filtres (catégorie, prix, promos), tri, pagination
 - Fiche produit : galerie, avis, caractéristiques, produits associés
 - Panier ajax (ajout, quantités, suppression), code promo `SHOPEASE10` (-10 %)
+- Prix affichés en **DZD** (conversion des prix initiaux en MAD au taux 1 MAD ≈ 13,5 DZD)
 - Commande : formulaire validé, transaction SQL, confirmation par e-mail simulée
 - Comptes clients : inscription, connexion, historique de commandes, favoris
 - Contact (messages enregistrés en base), FAQ, newsletter, page À propos
