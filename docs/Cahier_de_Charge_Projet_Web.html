@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cahier de charges — ShopEase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+
+  :root{
+    --violet:#7c5cff; --cyan:#00e5c4; --ink:#1e293b; --muted:#64748b;
+    --line:#cbd5e1; --soft:#f1f5f9; --head:#ede9fe;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0 auto; max-width:210mm;
+    font-family:"Segoe UI",Arial,sans-serif; font-size:10pt; line-height:1.45;
+    color:var(--ink); background:#fff; padding:12mm 14mm;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  h1{font-size:23pt; margin:0 0 4pt; color:#111827; letter-spacing:-.02em}
+  h2{font-size:14pt; margin:22pt 0 8pt; padding-bottom:4pt;
+     border-bottom:2px solid var(--violet); color:#312e81; break-after:avoid}
+  h3{font-size:11pt; margin:13pt 0 5pt; color:#4338ca; break-after:avoid}
+  p{margin:0 0 6pt; orphans:2; widows:2}
+  ul,ol{margin:4pt 0 8pt; padding-left:18pt}
+  li{margin:2pt 0; break-inside:avoid}
+  strong{color:#111827}
+  a{color:#1d4ed8; text-decoration:none}
+  code{font-family:Consolas,"Courier New",monospace; font-size:.9em; background:var(--soft); padding:0 2px}
+  .subtitle{color:var(--muted); font-size:11pt; margin-bottom:14pt}
+  .lead{background:linear-gradient(90deg,#f5f3ff,#ecfeff); border-left:4px solid var(--violet);
+        padding:8pt 12pt; margin:8pt 0 14pt; border-radius:0 8px 8px 0}
+  .page-break{break-before:page}
+  .avoid{break-inside:avoid}
+
+  table{width:100%; border-collapse:collapse; margin:8pt 0 12pt; font-size:8.6pt; break-inside:auto}
+  th,td{border:1px solid var(--line); padding:4pt 5pt; vertical-align:top; text-align:left}
+  th{background:var(--head); font-weight:700; color:#312e81}
+  tr{break-inside:avoid}
+  table.bench{font-size:7.4pt; line-height:1.3}
+  table.bench th,table.bench td{padding:3pt 4pt}
+  table.meta td:first-child{width:32%; font-weight:700; background:#f8fafc}
+
+  figure{margin:10pt 0 12pt; text-align:center; break-inside:avoid}
+  figure img{max-width:100%; max-height:105mm; object-fit:contain; border:1px solid var(--line); border-radius:4px}
+  figcaption{font-size:8pt; color:var(--muted); margin-top:4pt}
+  .screens{display:grid; grid-template-columns:1fr 1fr; gap:8pt; margin:8pt 0}
+  .screens figure{margin:0}
+  .screens img{max-height:60mm}
+
+  pre{background:#f8fafc; border:1px solid var(--line); border-left:3px solid var(--cyan);
+      padding:8pt 10pt; font:8pt/1.3 Consolas,"Courier New",monospace; white-space:pre-wrap;
+      margin:8pt 0 12pt; break-inside:avoid; border-radius:0 6px 6px 0}
+
+  /* ---------- Visual wireframes — ShopEase palette ---------- */
+  .wf-note{font-size:8.5pt; color:var(--muted); margin-bottom:8pt}
+  .wireframe{
+    border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:8px;
+    background:
+      radial-gradient(ellipse at 85% -10%, rgba(124,92,255,.30), transparent 55%),
+      radial-gradient(ellipse at 5% 110%, rgba(0,229,196,.16), transparent 55%),
+      #070814;
+    color:#f4f5ff; font-family:"DM Sans","Segoe UI",sans-serif;
+    box-shadow:0 16px 38px rgba(2,3,18,.35), inset 0 1px 0 rgba(255,255,255,.10);
+    margin:8pt 0 14pt; break-inside:avoid; font-size:7.6pt;
+  }
+  .wireframe figcaption{text-align:left; font-family:"Space Grotesk","Segoe UI",sans-serif;
+    font-weight:700; color:#a68cff; font-size:9pt; padding:2pt 0 6pt;
+    border-bottom:1px solid rgba(255,255,255,.11); margin-bottom:7pt}
+  .box{border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.065);
+    color:#f4f5ff; padding:4px 6px; text-align:center; border-radius:9px;
+    min-height:16px; display:flex; align-items:center; justify-content:center; line-height:1.2}
+  .box.dashed{border-style:dashed; border-color:rgba(255,255,255,.24); background:rgba(255,255,255,.025)}
+  .box.dark{background:linear-gradient(120deg,#7c5cff,#00e5c4); border-color:transparent; color:#fff}
+  .box.accent{background:linear-gradient(120deg,#7c5cff,#00e5c4); border-color:transparent; color:#fff; font-weight:700}
+  .row{display:flex; gap:5px; margin-bottom:5px}
+  .row > *{flex:1}
+  .grid{display:grid; gap:5px; margin-bottom:5px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)} .g6{grid-template-columns:repeat(6,1fr)}
+  .wf-nav{display:flex; align-items:center; gap:6px; border-bottom:1px solid rgba(255,255,255,.14);
+          padding-bottom:5px; margin-bottom:6px}
+  .wf-nav .brand{flex:0 0 78px; font-weight:700; font-family:"Space Grotesk",sans-serif;
+                 color:#a68cff; background:rgba(124,92,255,.18); border-color:rgba(124,92,255,.55)}
+  .wf-nav .links{flex:1; display:flex; gap:4px}
+  .wf-nav .links span{flex:1; text-align:center; padding:2px 0; border-radius:7px;
+    border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.04)}
+  .wf-nav .icons{display:flex; gap:3px}
+  .wf-nav .icons span{width:18px; height:18px; border:1px solid rgba(255,255,255,.18);
+    border-radius:50%; text-align:center; line-height:16px; background:rgba(255,255,255,.06)}
+  .wf-hero{display:grid; grid-template-columns:1fr 1fr; gap:6px; border:1px dashed rgba(255,255,255,.18);
+           padding:6px; margin-bottom:5px; border-radius:12px}
+  .wf-hero .copy{display:flex; flex-direction:column; gap:4px}
+  .wf-hero .stage{position:relative; min-height:78px; border:1px dashed rgba(0,229,196,.35); border-radius:10px;
+    background:
+      radial-gradient(circle at 72% 18%, rgba(124,92,255,.40), transparent 55%),
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:auto, 26px 26px, 26px 26px}
+  .wf-hero .stage .floating{position:absolute; border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.09); backdrop-filter:blur(8px); padding:3px;
+    border-radius:8px; text-align:center; box-shadow:0 8px 20px rgba(2,3,18,.4)}
+  .wf-hero .stage .f1{width:44%; height:52px; left:28%; top:10px}
+  .wf-hero .stage .f2{width:26%; height:34px; left:4%; top:4px}
+  .wf-hero .stage .f3{width:26%; height:34px; right:4%; bottom:4px}
+  .line{height:6px; border-radius:3px; background:rgba(255,255,255,.22)}
+  .line.s{width:45%} .line.m{width:70%} .line.l{width:92%}
+  .btn{border:0; background:linear-gradient(120deg,#7c5cff,#00e5c4); color:#fff;
+       padding:3px 7px; border-radius:8px; text-align:center; display:inline-block; font-weight:700;
+       box-shadow:0 6px 16px rgba(124,92,255,.35)}
+  .wf-footer{border-top:1px solid rgba(255,255,255,.14); margin-top:6px; padding-top:5px; display:flex; gap:5px}
+  .wf-footer .box{flex:1}
+  .wf-tools{display:flex; gap:5px; padding:5px; background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.11); margin-bottom:5px; border-radius:9px}
+  .wf-tools span{flex:1; text-align:center; border:1px solid rgba(255,255,255,.10);
+    background:rgba(255,255,255,.05); padding:2px; border-radius:7px}
+  .prod{border:1px solid rgba(255,255,255,.12); border-radius:10px; overflow:hidden;
+        background:rgba(255,255,255,.05)}
+  .prod .pic{height:44px; border-bottom:1px solid rgba(255,255,255,.10);
+    background:
+      radial-gradient(circle at 50% 40%, rgba(0,229,196,.22), transparent 60%),
+      repeating-linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.04) 5px,rgba(255,255,255,.075) 5px,rgba(255,255,255,.075) 10px)}
+  .prod .txt{padding:3px 4px; text-align:left; line-height:1.3}
+  .prod .price{font-weight:700; color:#a68cff}
+  .wf-summary{border:1px solid rgba(0,229,196,.28); background:rgba(255,255,255,.05);
+    padding:5px; border-radius:10px}
+  .wf-summary div{display:flex; justify-content:space-between; border-bottom:1px dotted rgba(255,255,255,.18); padding:2px 0}
+  .wf-summary div:last-child{border:0; font-weight:700; color:#00e5c4}
+  .wf-form{display:grid; grid-template-columns:1fr 1fr; gap:4px}
+  .wf-form .box{justify-content:flex-start; background:rgba(255,255,255,.03)}
+  .legend{display:flex; gap:12px; font-size:8pt; color:var(--muted); margin:4pt 0 10pt}
+  .legend i{display:inline-block; width:12px; height:9px; margin-right:4px; vertical-align:middle;
+    border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); border-radius:3px}
+  .legend i.solid{background:linear-gradient(120deg,#7c5cff,#00e5c4);border-color:transparent}
+  .legend i.dash{border-style:dashed;background:transparent}
+
+  /* ---------- Sitemap ---------- */
+  ul.sitemap{list-style:none; padding-left:14pt; border-left:1px solid var(--line); margin:6pt 0 12pt}
+  ul.sitemap li{position:relative; padding:2pt 0 2pt 8pt}
+  ul.sitemap li::before{content:""; position:absolute; left:-14pt; top:11pt; width:12pt; border-top:1px solid var(--line)}
+  ul.sitemap > li{font-weight:700; color:#312e81}
+  ul.sitemap ul > li{font-weight:400}
+  ul.sitemap li span{font-size:8pt; color:var(--muted)}
+
+  footer.doc{break-before:page; font-size:8pt; color:var(--muted); border-top:1px solid var(--line); padding-top:6pt}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cahier de charges — <span style="background:linear-gradient(120deg,#7c5cff,#00e5c4);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:'Space Grotesk',sans-serif">ShopEase</span></h1>
+  <p class="subtitle">Projet de création de site web · Trinôme · Soutenance : mardi 08 décembre 2026</p>
+  <table class="meta">
+    <tr><th>Membre du trinôme</th><th>Rôle</th></tr>
+    <tr><td>Laabassi Moustafa</td><td>Membre du trinôme</td></tr>
+    <tr><td>Ikhlef Maissoun</td><td>Membre du trinôme</td></tr>
+    <tr><td>Benechikh Nihad</td><td>Membre du trinôme</td></tr>
+  </table>
+  <p class="lead">Boutique en ligne de produits design et high-tech, déployée à l'adresse
+    <a href="https://shopease.wasmer.app">https://shopease.wasmer.app</a> — « Le shopping, en apesanteur. »</p>
+</header>
+
+<h2>1. Objectif du projet</h2>
+<p>Le projet a pour but d'apprendre concrètement à <strong>concevoir, développer et mettre en ligne un site web</strong>. Nous travaillons en trinôme et livrons un <strong>site e-commerce fonctionnel accompagné de son cahier de charges</strong> avant le mardi 08/12/2026, jour de la soutenance.</p>
+<p>Le site réalisé, <strong>ShopEase</strong>, est une boutique en ligne de produits design et high-tech. Il propose une expérience d'achat fluide, responsive et « en apesanteur », avec un univers visuel original : glassmorphism, profondeur spatiale et animations.</p>
+<p><strong>Livrables attendus :</strong> le site déployé, ce cahier de charges (Markdown, Word, HTML et PDF), les captures d'écran du benchmarking et la carte interactive du code (<code>docs/codebase-map.html</code>).</p>
+
+<h2>2. Identité et hébergement du site</h2>
+<table class="meta">
+  <tr><th>Élément</th><th>Choix retenu</th></tr>
+  <tr><td>Titre du site</td><td><strong>ShopEase</strong></td></tr>
+  <tr><td>Slogan / tagline</td><td>« Le shopping, en apesanteur. »</td></tr>
+  <tr><td>Nom de domaine</td><td><strong>shopease.wasmer.app</strong> — URL complète : <a href="https://shopease.wasmer.app">https://shopease.wasmer.app</a> (sous-domaine fourni par l'hébergeur, sans achat de domaine supplémentaire)</td></tr>
+  <tr><td>Hébergeur</td><td><strong>Wasmer Edge</strong> — déploiement PHP/WASI via <code>wasmer.toml</code> et <code>app.yaml</code></td></tr>
+  <tr><td>Base de données</td><td>TiDB Cloud (compatible MySQL), identifiants stockés comme secrets Wasmer</td></tr>
+  <tr><td>Contact</td><td>bonjour@shopease.ma</td></tr>
+</table>
+<p>Le déploiement en production est opérationnel. Le code source est organisé en pages PHP, avec un noyau réutilisable dans <code>includes/</code> et une feuille de style unique dans <code>assets/css/style.css</code>.</p>
+
+<h2>3. Objectifs du site</h2>
+<h3>Objectif principal</h3>
+<p><strong>Vendre des produits en ligne au grand public</strong> : proposer un catalogue de six univers (Tech, Mode, Accessoires, Maison, Beauté, Sport), des fiches produit détaillées, un panier et un parcours de commande complet.</p>
+<h3>Objectifs spécifiques</h3>
+<ul>
+  <li><strong>Vendre</strong> : catalogue filtrable et recherchable, fiches produits avec galerie, avis et caractéristiques, panier AJAX, code promo <code>SHOPEASE10</code> (-10 %), commande validée et confirmation par e-mail simulée.</li>
+  <li><strong>Générer des contacts (leads)</strong> : formulaire de contact enregistré en base et formulaire d'inscription à la newsletter.</li>
+  <li><strong>Fidéliser la clientèle</strong> : comptes clients avec historique de commandes, liste de favoris, avis clients et promesses de service (paiement sécurisé, retour sous 14 jours, livraison express 24 h).</li>
+  <li><strong>Présenter la boutique</strong> : page « À propos » et FAQ, afin de créer un lien de confiance avec le visiteur.</li>
+  <li><strong>Offrir une expérience utilisateur fluide</strong> : interface responsive, mobile-first, navigation claire et animations légères (GSAP / CSS) sans nuire à la lisibilité.</li>
+</ul>
+<h3>Fonctionnalités livrées</h3>
+<ul>
+  <li>Accueil : hero animé, catégories, sélection « essentiels », nouveautés, statistiques de confiance.</li>
+  <li>Boutique : recherche, filtres (catégorie, prix, promotions), tri, pagination (9 produits par page).</li>
+  <li>Fiche produit : galerie d'images, avis, caractéristiques, produits associés, ajout au panier et aux favoris.</li>
+  <li>Panier : ajout/suppression/quantités en AJAX, code promo, récapitulatif.</li>
+  <li>Commande : formulaire validé, transaction SQL, page de confirmation.</li>
+  <li>Espace client : inscription, connexion, compte, historique, favoris ; déconnexion.</li>
+  <li>Contact, newsletter, À propos.</li>
+</ul>
+
+<h2 class="page-break">4. Étude comparative (Benchmarking)</h2>
+<p>Trois sites e-commerce existants ont été analysés le <strong>08/12/2026</strong>. Pour chacun, une capture d'écran datée est conservée dans <code>docs/benchmarking/</code>. Les données chiffrées proviennent des rapports <strong>Google PageSpeed Insights</strong> générés le 08/12/2026 (14 h 52 – 14 h 53) et des données de terrain <strong>Chrome UX Report</strong> (collecte du 09/11/2026 au 06/12/2026, mobile, 75<sup>e</sup> percentile).</p>
+<table class="bench">
+  <tr><th>Site analysé</th><th>URL</th><th>Capture (08/12/2026)</th><th>Donnée chiffrée (mobile)</th><th>Points forts</th><th>Points faibles</th><th>Ce que l'on retient</th></tr>
+  <tr>
+    <td><strong>Jumia.ma</strong></td><td>jumia.ma</td><td>thum-jumia.png</td>
+    <td>Score <strong>65</strong><br>LCP 3,9 s · FCP 2,5 s<br>TTFB 1,5 s · INP 529 ms<br>CLS 0,13<br>CWV : <strong>échec</strong></td>
+    <td>Catalogue très large, catégories nombreuses, promotions visibles, recherche et filtres</td>
+    <td>Interface dense, LCP et TTFB lents, INP élevé, CLS trop fort</td>
+    <td>Richesse du catalogue et filtres, mais interface épurée et performance soignée</td>
+  </tr>
+  <tr>
+    <td><strong>Cdiscount.com</strong></td><td>cdiscount.com</td><td>cdiscount.png</td>
+    <td>Score <strong>76</strong><br>LCP 1,0 s · FCP 0,9 s<br>TTFB 0,4 s · INP 196 ms<br>CLS 0<br>CWV : <strong>réussi</strong></td>
+    <td>Hiérarchie claire, chargement rapide, moyens de paiement, promesses de livraison</td>
+    <td>Interface très « marchande », beaucoup de bannières</td>
+    <td>Rapidité, tunnel de commande simple, éléments de confiance</td>
+  </tr>
+  <tr>
+    <td><strong>Zara.com/fr</strong></td><td>zara.com/fr</td><td>zara.png</td>
+    <td>Score <strong>24</strong><br>LCP 3,5 s · FCP 1,2 s<br>TTFB 0,4 s · INP 706 ms<br>CLS 0,23<br>CWV : <strong>échec</strong></td>
+    <td>Direction artistique minimaliste, typographie soignée, beaux visuels</td>
+    <td>Performances mobiles faibles, interactions lentes, décalages de mise en page</td>
+    <td>Esthétique épurée et mise en valeur des images, sans sacrifier la fluidité</td>
+  </tr>
+</table>
+
+<h3>4.1 Jumia.ma</h3>
+<p><strong>URL :</strong> <a href="https://www.jumia.ma">https://www.jumia.ma</a><br>
+<strong>Rapport :</strong> <a href="https://pagespeed.web.dev/analysis/https-www-jumia-ma/l1k4yro76pu56s73zuzwdn?form_factor=mobile">PageSpeed Insights — 08/12/2026</a></p>
+<figure>
+  <img src="benchmarking/thum-jumia.png" alt="Capture d'écran de la page d'accueil de Jumia.ma">
+  <figcaption>Capture de la page d'accueil de Jumia.ma — 08/12/2026</figcaption>
+</figure>
+<p><strong>Bilan :</strong> Jumia mise sur un catalogue immense et une grande variété de catégories, avec des promotions très visibles. En revanche, la densité d'informations rend la page lourde : LCP de 3,9 s, TTFB de 1,5 s et INP de 529 ms sur mobile. Les Core Web Vitals sont échoués.</p>
+<p><strong>Retenu pour ShopEase :</strong> garder des filtres et une recherche performants pour explorer le catalogue, mais réduire la surcharge visuelle et optimiser les temps de réponse.</p>
+
+<h3>4.2 Cdiscount.com</h3>
+<p><strong>URL :</strong> <a href="https://www.cdiscount.com">https://www.cdiscount.com</a><br>
+<strong>Rapport :</strong> <a href="https://pagespeed.web.dev/analysis/https-www-cdiscount-com/fcr13otja26q6u1vgcmqb5?form_factor=mobile">PageSpeed Insights — 08/12/2026</a></p>
+<figure>
+  <img src="benchmarking/cdiscount.png" alt="Capture d'écran de la page d'accueil de Cdiscount.com">
+  <figcaption>Capture de la page d'accueil de Cdiscount.com — 08/12/2026</figcaption>
+</figure>
+<p><strong>Bilan :</strong> le site est le plus rapide des trois (score 76, LCP 1,0 s, TTFB 0,4 s, CLS 0) et passe les Core Web Vitals. La hiérarchie de l'information est claire et les signaux de confiance sont nombreux. Son défaut principal est un aspect très commercial, avec beaucoup de bannières qui nuisent à la lecture.</p>
+<p><strong>Retenu pour ShopEase :</strong> viser la même légèreté technique, simplifier le parcours d'achat et afficher clairement paiement sécurisé, livraison et retours.</p>
+
+<h3>4.3 Zara.com/fr</h3>
+<p><strong>URL :</strong> <a href="https://www.zara.com/fr">https://www.zara.com/fr</a><br>
+<strong>Rapport :</strong> <a href="https://pagespeed.web.dev/analysis/https-www-zara-com-fr/oom789sdr1yj3my8nl69ri?form_factor=mobile">PageSpeed Insights — 08/12/2026</a></p>
+<figure>
+  <img src="benchmarking/zara.png" alt="Capture d'écran de la page d'accueil de Zara.com/fr">
+  <figcaption>Capture de la page d'accueil de Zara.com/fr — 08/12/2026</figcaption>
+</figure>
+<p><strong>Bilan :</strong> Zara propose une direction artistique très maîtrisée, avec beaucoup d'espace et de beaux visuels. Mais le score de performance mobile est faible (24) : INP de 706 ms et CLS de 0,23 traduisent des interactions lentes et des décalages de contenu.</p>
+<p><strong>Retenu pour ShopEase :</strong> s'inspirer de la simplicité de la mise en page et de la mise en valeur des images, tout en conservant notre identité sombre et en soignant la stabilité visuelle et la réactivité sur mobile.</p>
+
+<h2 class="page-break">5. Public cible</h2>
+<h3>Cible principale</h3>
+<ul>
+  <li><strong>Âge :</strong> 18–35 ans (étudiants et jeunes actifs).</li>
+  <li><strong>Zone :</strong> public francophone, en particulier Maroc / Algérie et diaspora.</li>
+  <li><strong>Profil :</strong> consommateurs connectés, qui achètent principalement depuis leur <strong>smartphone</strong>, sensibles au design, aux bonnes affaires et à la rapidité de livraison.</li>
+  <li><strong>Centres d'intérêt :</strong> high-tech, mode, accessoires, maison, beauté et sport — soit exactement les six catégories proposées.</li>
+</ul>
+<h3>Cible secondaire</h3>
+<p>35–45 ans, actifs urbains, à la recherche de produits de qualité, d'un paiement sécurisé et d'une livraison rapide.</p>
+<h3>Besoins identifiés</h3>
+<ol>
+  <li>Acheter en quelques étapes, sans parcours compliqué.</li>
+  <li>Comparer et filtrer facilement les produits (prix, catégorie, promotions).</li>
+  <li>Voir des prix clairs et des réductions compréhensibles.</li>
+  <li>Bénéficier d'une expérience <strong>mobile-first</strong> fluide.</li>
+  <li>Trouver des garanties : paiement sécurisé, retour sous 14 jours, suivi de commande.</li>
+  <li>Garder ses produits favoris et retrouver son historique grâce à un compte client.</li>
+</ol>
+<h3>Persona</h3>
+<p><em>Sarah, 22 ans, étudiante. Elle navigue sur son téléphone, aime les objets design et compare rapidement les prix avant d'acheter. Elle abandonne un site si le chargement est lent ou si le panier demande trop d'étapes. ShopEase lui offre une interface claire, des filtres simples et un paiement rassurant.</em></p>
+
+<h2>6. Maquette et architecture (Sitemap)</h2>
+<h3>6.1 Charte graphique</h3>
+<p><strong>Concept visuel — « Antigravity » :</strong> une boutique spatiale et légère, avec des cartes flottantes, des halos flous (« orbs »), une grille en perspective isométrique et des animations douces. Le fond sombre fait ressortir les visuels produits et les accents colorés.</p>
+<table>
+  <tr><th>Rôle</th><th>Couleur</th><th>Code hex</th></tr>
+  <tr><td>Fond principal</td><td>Bleu nuit très foncé</td><td><code>#070814</code></td></tr>
+  <tr><td>Fond secondaire</td><td>Bleu nuit</td><td><code>#0B0D1F</code></td></tr>
+  <tr><td>Texte principal</td><td>Blanc cassé</td><td><code>#F4F5FF</code></td></tr>
+  <tr><td>Texte secondaire</td><td>Gris bleuté</td><td><code>#9AA1C0</code> / <code>#6F7696</code></td></tr>
+  <tr><td>Couleur primaire (CTA, logo)</td><td>Violet</td><td><code>#7C5CFF</code> (dérivé <code>#A68CFF</code>)</td></tr>
+  <tr><td>Accent secondaire</td><td>Cyan</td><td><code>#00E5C4</code></td></tr>
+  <tr><td>Accent mode / promotion</td><td>Rose</td><td><code>#FF6B9D</code></td></tr>
+  <tr><td>Accent maison</td><td>Ambre</td><td><code>#F5A524</code></td></tr>
+  <tr><td>Accent sport / succès</td><td>Vert</td><td><code>#34D399</code></td></tr>
+  <tr><td>Surfaces vitrées</td><td>Blanc transparent 5,5 % à 14 %</td><td><code>rgba(255,255,255,.055 → .14)</code></td></tr>
+  <tr><td>Borders</td><td>Blanc transparent 11 % à 22 %</td><td><code>rgba(255,255,255,.11 → .22)</code></td></tr>
+</table>
+<p><strong>Typographies</strong> (Google Fonts) : <strong>Space Grotesk</strong> pour les titres (400–700, letter-spacing négatif) ; <strong>DM Sans</strong> pour le corps du texte (400–700) ; fallback <code>system-ui, sans-serif</code>.</p>
+<p><strong>Éléments visuels :</strong> coins arrondis 22 px pour les cartes vitrées et 13 px pour les petits éléments ; ombres profondes et liseré interne clair ; flou <code>backdrop-filter: blur(20px)</code> ; dégradés violet → cyan ; icônes SVG en ligne ; visuels produits chargés depuis des URL distantes optimisées (<code>auto=format&amp;fit=crop&amp;w=…&amp;q=80</code>) ; animations GSAP/ScrollTrigger et respect de <code>prefers-reduced-motion</code>.</p>
+
+<h3 class="page-break">6.2 Maquettes graphiques des pages principales</h3>
+<p class="wf-note">Maquettes structurelles (wireframes) réalisées pour ce cahier : elles montrent l'organisation des blocs et la hiérarchie visuelle, pas le rendu final.</p>
+<div class="legend">
+  <span><i></i> Bloc de contenu</span><span><i class="dash"></i> Zone / image</span><span><i class="solid"></i> Navigation ou pied de page</span><span><i style="background:#ede9fe;border-color:#7c5cff"></i> Appel à l'action</span>
+</div>
+
+<figure class="wireframe">
+  <figcaption>Accueil — index.php</figcaption>
+  <div class="wf-nav">
+    <span class="box brand">ShopEase</span>
+    <span class="links"><span>Accueil</span><span>Boutique</span><span>Catégories</span><span>À propos</span><span>Contact</span></span>
+    <span class="icons"><span>⌕</span><span>♙</span><span>▣</span></span>
+  </div>
+  <div class="wf-hero">
+    <div class="copy">
+      <span class="box">Nouvelle collection · Livraison offerte</span>
+      <div class="line l"></div><div class="line m" style="background:linear-gradient(90deg,#7c5cff,#00e5c4)"></div>
+      <div class="line l"></div><div class="line m"></div><div class="line s"></div>
+      <div class="row"><span class="btn">Découvrir la boutique →</span><span class="box">Notre histoire</span></div>
+      <div class="row"><span class="box">18 000+ clients</span><span class="box">4,9/5</span><span class="box">Livraison 24 h</span></div>
+    </div>
+    <div class="stage">
+      <div class="floating f1">Produit mis en avant + prix</div>
+      <div class="floating f2">Produit</div>
+      <div class="floating f3">Produit</div>
+    </div>
+  </div>
+  <div class="box" style="margin-bottom:5px">Bandeau défilant : Design ✦ Qualité ✦ Rapidité ✦ Simplicité</div>
+  <div class="box" style="margin-bottom:5px">Choisissez votre univers</div>
+  <div class="grid g6">
+    <span class="box">Tech</span><span class="box">Mode</span><span class="box">Accessoires</span>
+    <span class="box">Maison</span><span class="box">Beauté</span><span class="box">Sport</span>
+  </div>
+  <div class="box" style="margin-bottom:5px">Les essentiels du moment · Nouveautés (grilles de 4 cartes produit) · Avis · Newsletter</div>
+  <div class="wf-footer"><span class="box">Explorer</span><span class="box">Catégories</span><span class="box">Restons en contact</span><span class="box">Paiement sécurisé · Retour 14 j</span></div>
+</figure>
+
+<figure class="wireframe">
+  <figcaption>Boutique — shop.php</figcaption>
+  <div class="wf-nav">
+    <span class="box brand">ShopEase</span>
+    <span class="links"><span>Accueil</span><span>Boutique</span><span>Catégories</span><span>À propos</span><span>Contact</span></span>
+    <span class="icons"><span>⌕</span><span>♙</span><span>▣</span></span>
+  </div>
+  <div class="wf-tools"><span>⌕ Rechercher un produit</span><span>Catégorie ▾</span><span>Prix ▾</span><span>Promotions</span><span>Trier : popularité ▾</span></div>
+  <div class="grid g3">
+    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix · -19 %</span><br>★ 4,9 · + panier</div></div>
+    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix · Nouveau</span><br>★ 4,8 · + panier</div></div>
+    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix</span><br>★ 4,7 · + panier</div></div>
+    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix</span><br>★ 4,9 · + panier</div></div>
+    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix</span><br>★ 4,6 · + panier</div></div>
+    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix</span><br>★ 4,8 · + panier</div></div>
+  </div>
+  <div class="box">‹ &nbsp; 1 &nbsp; 2 &nbsp; 3 &nbsp; › — 9 produits par page</div>
+</figure>
+
+<figure class="wireframe">
+  <figcaption>Fiche produit — product.php</figcaption>
+  <div class="wf-nav">
+    <span class="box brand">ShopEase</span>
+    <span class="links"><span>Accueil</span><span>Boutique</span><span>Catégories</span><span>À propos</span><span>Contact</span></span>
+    <span class="icons"><span>⌕</span><span>♙</span><span>▣</span></span>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div>
+      <div class="box dashed" style="min-height:130px">Image principale du produit</div>
+      <div class="grid g3" style="margin-top:5px"><span class="box dashed">Vignette 1</span><span class="box dashed">Vignette 2</span><span class="box dashed">Vignette 3</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <span class="box">Catégorie · badge promotion</span>
+      <div class="line l" style="height:12px;background:#94a3b8"></div>
+      <span class="box">★★★★★ 4,9/5 · 128 avis</span>
+      <div class="row"><span class="box accent" style="font-size:11px">17 536 DZD</span><span class="box">21 586 DZD barré</span></div>
+      <div class="line l"></div><div class="line m"></div><div class="line m"></div>
+      <div class="row"><span class="btn">Ajouter au panier →</span><span class="box">♥ Favori</span></div>
+      <div class="row"><span class="box">Livraison 24 h</span><span class="box">Retour 14 jours</span></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:6px"><span class="box">Avis clients</span><span class="box">Caractéristiques</span></div>
+  <div class="box">Produits associés — grille de 4 cartes</div>
+</figure>
+
+<figure class="wireframe">
+  <figcaption>Panier (cart.php) et commande (checkout.php)</figcaption>
+  <div class="wf-nav">
+    <span class="box brand">ShopEase</span>
+    <span class="links"><span>Accueil</span><span>Boutique</span><span>Catégories</span><span>À propos</span><span>Contact</span></span>
+    <span class="icons"><span>⌕</span><span>♙</span><span>▣</span></span>
+  </div>
+  <div class="grid" style="grid-template-columns:1.6fr 1fr">
+    <div>
+      <div class="box" style="margin-bottom:5px">Votre panier — 3 articles</div>
+      <div class="row"><span class="box dashed">Image</span><span class="box">Nom du produit · prix unitaire</span><span class="box">− 2 +</span><span class="box">Supprimer</span></div>
+      <div class="row"><span class="box dashed">Image</span><span class="box">Nom du produit · prix unitaire</span><span class="box">− 1 +</span><span class="box">Supprimer</span></div>
+      <div class="row"><span class="box">Code promo SHOPEASE10</span><span class="btn">Appliquer</span></div>
+      <div class="box" style="margin-top:5px;background:rgba(0,229,196,.10);border-color:rgba(0,229,196,.35)">Étapes : 1 Panier → 2 Coordonnées → 3 Paiement → 4 Confirmation</div>
+    </div>
+    <div class="wf-summary">
+      <div><span>Sous-total</span><span>… DZD</span></div>
+      <div><span>Livraison</span><span>Offerte / 392 DZD</span></div>
+      <div><span>Remise -10 %</span><span>− … DZD</span></div>
+      <div><span>TOTAL</span><span>… DZD</span></div>
+      <div style="margin-top:6px"><span class="btn" style="width:100%">Passer commande →</span></div>
+    </div>
+  </div>
+  <div class="box" style="margin-top:5px">Checkout : coordonnées · adresse de livraison · moyen de paiement · [Confirmer la commande] → order-confirmation.php</div>
+</figure>
+
+<h3>6.3 Sitemap (plan du site)</h3>
+<ul class="sitemap">
+  <li>ShopEase — index.php (Accueil)
+    <ul>
+      <li>shop.php — Boutique / Catalogue <span>recherche, filtres, tri, pagination</span></li>
+      <li>Catégories <span>tech · mode · accessoires · maison · beaute · sport</span></li>
+      <li>shop.php?sale=1 — Promotions</li>
+      <li>product.php?id=… — Fiche produit <span>avis + produits associés</span></li>
+      <li>cart.php — Panier <span>code promo, quantités</span></li>
+      <li>checkout.php — Commande → order-confirmation.php — Confirmation</li>
+      <li>Compte client <span>login.php · register.php · account.php · logout.php</span></li>
+      <li>contact.php — Contact</li>
+      <li>about.php — À propos / FAQ</li>
+      <li>Services AJAX (JSON) <span>add-to-cart.php · update-cart.php · wishlist.php · newsletter.php</span></li>
+    </ul>
+  </li>
+</ul>
+
+<h2 class="page-break">7. Technologies utilisées</h2>
+<p>Seules les technologies réellement employées dans le projet sont listées ci-dessous.</p>
+<table>
+  <tr><th>Technologie</th><th>Utilisation dans ShopEase</th></tr>
+  <tr><td><strong>HTML5</strong></td><td>Structure sémantique des pages, formulaires, métadonnées, accessibilité (labels, <code>aria-*</code>, navigation clavier).</td></tr>
+  <tr><td><strong>CSS3</strong></td><td>Design system (variables CSS), mise en page responsive, glassmorphism (<code>backdrop-filter</code>), 3D CSS, grille isométrique, animations, thème sombre.</td></tr>
+  <tr><td><strong>JavaScript (ES6+)</strong></td><td>Recherche et panier en AJAX via <code>fetch</code>, toasts, filtres et tri, favoris, newsletter, menu mobile. <strong>GSAP + ScrollTrigger</strong> (CDN) pour les animations ; respect de <code>prefers-reduced-motion</code>.</td></tr>
+  <tr><td><strong>PHP 8.3</strong></td><td>Génération des pages, sessions, protection CSRF, accès PDO à la base, validation, transactions SQL, endpoints JSON pour panier, favoris et newsletter.</td></tr>
+  <tr><td><strong>MySQL / TiDB Cloud</strong></td><td>Stockage des catégories, produits, utilisateurs, avis, commandes, messages et inscriptions ; schéma dans <code>sql/schema.sql</code>.</td></tr>
+  <tr><td><strong>Wasmer Edge</strong></td><td>Hébergement de production (<code>wasmer.toml</code>, <code>app.yaml</code>) avec PHP en WASI et secrets de connexion à la base.</td></tr>
+  <tr><td><strong>Google Fonts (CDN)</strong></td><td>Chargement de <code>Space Grotesk</code> et <code>DM Sans</code>.</td></tr>
+  <tr><td><strong>GSAP / ScrollTrigger (CDN)</strong></td><td>Animations au défilement et effets de profondeur.</td></tr>
+</table>
+<p><em>Note : le serveur local <code>php -S</code> et XAMPP/MySQL sont documentés dans le <code>README.md</code> pour le développement, mais l'hébergement retenu pour la livraison est Wasmer Edge.</em></p>
+
+<h2>8. Encadrement de l'intelligence artificielle</h2>
+<p><strong>Outil utilisé : Claude.</strong></p>
+<h3>Parties du projet concernées</h3>
+<ul>
+  <li>Une partie du <strong>JavaScript</strong> du site, notamment pour les animations.</li>
+  <li>Le <strong>CSS</strong>, avec une aide importante (mise en place du design, effets de verre, responsive, animations).</li>
+  <li>Le <strong>HTML</strong>, avec relativement peu de suggestions, principalement pour la structuration des pages.</li>
+</ul>
+<h3>Nature de l'aide obtenue</h3>
+<ul>
+  <li>Génération d'extraits de code JavaScript pour les animations (apparitions au défilement, effets de survol, parallaxe).</li>
+  <li>Aide à la rédaction et à l'organisation des règles CSS (variables de couleurs, typographies, mise en page responsive, glassmorphism).</li>
+  <li>Quelques propositions de structure HTML (balisage sémantique, organisation des sections).</li>
+</ul>
+<h3>Vérification</h3>
+<p>Laabassi Moustafa, Ikhlef Maissoun et Benechikh Nihad ont <strong>vérifié et compris l'ensemble du code généré</strong> avant son intégration au site. Les trois membres du trinôme assument la responsabilité du code livré.</p>
+
+<footer class="doc">
+  <strong>Annexes :</strong> <code>docs/benchmarking/thum-jumia.png</code>, <code>cdiscount.png</code> et <code>zara.png</code> (captures du 08/12/2026) ·
+  <code>docs/codebase-map.html</code> (carte du code) · <code>README.md</code> (installation et déploiement).
+  <br>ShopEase — Cahier de charges — Soutenance : 08/12/2026.
+</footer>
+
+</body>
+</html>
