@@ -37,6 +37,10 @@ Les identifiants TiDB sont stockés comme *secrets* Wasmer (`TIDB_HOST`, `TIDB_P
 
 Note : éviter de changer `locality.regions` sur une app existante (une région obsolète peut empêcher le démarrage de l'instance) ; en cas de doute, supprimer et recréer l'app avec `wasmer app delete shopease` puis redéployer.
 
+## Comprendre le code
+
+Ouvrez [`docs/codebase-map.html`](docs/codebase-map.html) dans un navigateur : carte interactive des fichiers, flux d'une requête, modèle de données et index « où changer quoi ? ». Aucun serveur n'est nécessaire.
+
 ## Fonctionnalités
 
 - Accueil avec hero animé, catégories, sélection et nouveautés

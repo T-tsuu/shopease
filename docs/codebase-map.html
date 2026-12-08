@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopEase — Codebase Mental Model</title>
+<style>
+  :root{
+    --bg:#070814; --bg-soft:#0b0d1f; --text:#f4f5ff; --muted:#9aa1c0; --faint:#6f7696;
+    --violet:#7c5cff; --violet-soft:#a68cff; --cyan:#00e5c4; --pink:#ff6b9d; --amber:#f5a524;
+    --border:rgba(255,255,255,.11); --border-strong:rgba(255,255,255,.22);
+    --surface:rgba(255,255,255,.055); --surface-2:rgba(255,255,255,.09);
+    --radius:20px; --ease:cubic-bezier(.22,1,.36,1);
+    --shadow:0 24px 70px rgba(2,3,18,.45), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; min-height:100vh; background:
+      radial-gradient(ellipse at 80% -10%,rgba(124,92,255,.18),transparent 55%),
+      radial-gradient(ellipse at 5% 100%,rgba(0,229,196,.09),transparent 50%),var(--bg);
+    color:var(--text); font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:70px 70px; -webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 70%);
+    mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 70%);
+  }
+  h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.035em}
+  h1{font-size:clamp(2.2rem,5vw,4rem)} h2{font-size:clamp(1.5rem,3vw,2.2rem)} h3{font-size:1.05rem}
+  p{margin:0} a{color:inherit;text-decoration:none} code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+  .wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+  .glass{background:linear-gradient(140deg,rgba(255,255,255,.075),rgba(255,255,255,.02));backdrop-filter:blur(16px);
+    border:1px solid var(--border);box-shadow:var(--shadow);border-radius:var(--radius)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+  .grad{background:linear-gradient(100deg,#fff,#c3b2ff 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .muted{color:var(--muted)} .faint{color:var(--faint)}
+  .tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+
+  /* top */
+  header.top{padding:64px 0 30px}
+  .top-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}
+  .top p.lead{margin-top:18px;color:var(--muted);font-size:1.02rem;max-width:660px}
+  .legend{display:grid;gap:8px;padding:20px}
+  .legend div{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted)}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none}
+
+  /* controls */
+  .controls{position:sticky;top:0;z-index:20;padding:14px 0;background:linear-gradient(180deg,rgba(7,8,20,.96),rgba(7,8,20,.55))}
+  .controls-inner{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{flex:1;min-width:220px;padding:11px 15px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);outline:none}
+  .search:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(124,92,255,.12)}
+  .chip{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.78rem;font-weight:700;cursor:pointer;transition:.25s var(--ease)}
+  .chip:hover{transform:translateY(-2px);color:var(--text)}
+  .chip.active{color:#fff;border-color:transparent;background:linear-gradient(120deg,var(--violet),#5f7cff);box-shadow:0 10px 24px rgba(124,92,255,.3)}
+
+  section.block{padding:34px 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px;flex-wrap:wrap}
+  .sec-head p{color:var(--muted);font-size:.88rem;max-width:600px;margin-top:8px}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr;gap:10px;align-items:stretch}
+  .flow-node{padding:18px;text-align:center;position:relative;transition:.3s var(--ease)}
+  .flow-node:hover{transform:translateY(-5px);border-color:var(--border-strong)}
+  .flow-node b{display:block;font-size:.9rem;margin:8px 0 4px}
+  .flow-node small{font-size:.73rem;color:var(--muted);display:block}
+  .flow-node .ico{font-size:1.4rem}
+  .flow-arrow{display:grid;place-items:center;color:var(--violet-soft);font-size:1.2rem}
+  .flow-note{margin-top:14px;padding:14px 18px;font-size:.84rem;color:var(--muted)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .card{overflow:hidden;transition:transform .35s var(--ease),border-color .3s ease}
+  .card:hover{transform:translateY(-5px);border-color:var(--border-strong)}
+  .card-head{padding:16px 18px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+  .card-head b{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
+  .card-head .chev{color:var(--faint);transition:transform .3s var(--ease)}
+  .card.open .chev{transform:rotate(180deg)}
+  .card-body{display:none;padding:0 18px 18px;border-top:1px solid var(--border);margin-top:0}
+  .card.open .card-body{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .card-body p{font-size:.84rem;color:var(--muted);margin-top:14px}
+  .card-body ul{margin:12px 0 0;padding-left:18px;font-size:.78rem;color:var(--muted)}
+  .card-body li{margin-bottom:4px}
+  .card-body .when{margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.24);font-size:.76rem}
+  .card-body .when strong{color:var(--violet-soft)}
+  .cards{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .cards code{font-size:.68rem;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--violet-soft)}
+
+  /* table */
+  .table-wrap{overflow-x:auto;padding:6px}
+  table{width:100%;border-collapse:collapse;font-size:.84rem}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--faint)}
+  td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  tbody tr{cursor:pointer;transition:background .25s ease}
+  tbody tr:hover{background:rgba(255,255,255,.04)}
+  td code{color:var(--cyan);font-size:.78rem}
+  .empty{padding:26px;text-align:center;color:var(--muted);display:none}
+
+  /* data model */
+  .models{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .model{padding:16px}
+  .model b{font-family:ui-monospace,Consolas,monospace;color:var(--violet-soft);font-size:.9rem}
+  .model span{display:block;font-size:.74rem;color:var(--muted);margin-top:6px}
+
+  footer{padding:46px 0 60px;border-top:1px solid var(--border);margin-top:30px;color:var(--faint);font-size:.78rem}
+  .flash{outline:2px solid var(--cyan);outline-offset:3px;transition:outline .4s ease}
+  @media(max-width:760px){.top-grid,.flow{grid-template-columns:1fr}.flow-arrow{transform:rotate(90deg)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-grid">
+    <div>
+      <span class="eyebrow">Orientation guide</span>
+      <h1 style="margin-top:16px">ShopEase <span class="grad">codebase map</span></h1>
+      <p class="lead">A mental model of the whole project: which file owns what, how a request travels through it, and exactly where to go when you want to change something. Click any card to expand it, or search below.</p>
+    </div>
+    <div class="legend glass">
+      <div><span class="dot" style="background:var(--violet)"></span> PHP pages &amp; logic</div>
+      <div><span class="dot" style="background:var(--cyan)"></span> CSS / JS presentation</div>
+      <div><span class="dot" style="background:var(--amber)"></span> Database &amp; config</div>
+      <div><span class="dot" style="background:var(--pink)"></span> Deployment &amp; docs</div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap controls-inner">
+    <input class="search" id="q" type="search" placeholder="Search a file, feature or function…" aria-label="Search the codebase map">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="page">Pages</button>
+    <button class="chip" data-filter="api">AJAX</button>
+    <button class="chip" data-filter="core">Core</button>
+    <button class="chip" data-filter="asset">Assets</button>
+    <button class="chip" data-filter="data">Data / config</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- FLOW -->
+  <section class="block">
+    <div class="sec-head">
+      <div><span class="eyebrow">01 · The big picture</span><h2 style="margin-top:10px">How a request flows</h2>
+      <p>Every page is plain PHP. It includes the shared core, asks <code>functions.php</code> for data, and <code>db.php</code> opens one PDO connection to the <code>shopease</code> database in TiDB.</p></div>
+    </div>
+    <div class="flow">
+      <div class="flow-node glass"><span class="ico">🌐</span><b>Browser</b><small>URL / form / click</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node glass"><span class="ico">📄</span><b>*.php page</b><small>index, shop, cart…</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node glass"><span class="ico">🧩</span><b>functions.php</b><small>queries + helpers</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node glass"><span class="ico">🗄️</span><b>db() → TiDB</b><small>MySQL protocol</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node glass"><span class="ico">✨</span><b>HTML + CSS/JS</b><small>glass UI + GSAP</small></div>
+    </div>
+    <div class="flow-note glass">
+      <strong>Second path (AJAX):</strong> <code>app.js</code> sends <code>fetch()</code> to <code>add-to-cart.php</code>, <code>update-cart.php</code>, <code>wishlist.php</code> or <code>newsletter.php</code>. They return JSON, and JS updates the drawer, badges and toasts without reloading.
+      The cart, wishlist, flash messages, CSRF token and logged-in user all live in <code>$_SESSION</code>, started in <code>includes/config.php</code>.
+    </div>
+  </section>
+
+  <!-- FILE MAP -->
+  <section class="block">
+    <div class="sec-head">
+      <div><span class="eyebrow">02 · File map</span><h2 style="margin-top:10px">What lives where</h2>
+      <p>Each card is a file (or a group of files). Expand one to see its job, the important functions, and when you should edit it.</p></div>
+    </div>
+    <div class="grid" id="cards"></div>
+    <div class="empty glass" id="empty">No file matches that search.</div>
+  </section>
+
+  <!-- WHERE TO CHANGE -->
+  <section class="block">
+    <div class="sec-head">
+      <div><span class="eyebrow">03 · Cheat sheet</span><h2 style="margin-top:10px">Where do I change…?</h2>
+      <p>Click a row to jump to the relevant file card above. This is the fastest way to orient yourself.</p></div>
+    </div>
+    <div class="table-wrap glass">
+      <table>
+        <thead><tr><th>I want to change…</th><th>Go to</th><th>Look for</th></tr></thead>
+        <tbody id="recipes"></tbody>
+      </table>
+      <div class="empty" id="emptyRecipes">No task matches that search.</div>
+    </div>
+  </section>
+
+  <!-- DATA MODEL -->
+  <section class="block">
+    <div class="sec-head">
+      <div><span class="eyebrow">04 · Data</span><h2 style="margin-top:10px">Database tables</h2>
+      <p>Database: <code>shopease</code>. Full schema + seed data is in <code>sql/schema.sql</code>; live data is in TiDB (or your local MySQL).</p></div>
+    </div>
+    <div class="models">
+      <div class="model glass"><b>categories</b><span>6 departments (Tech, Mode…), each with icon + accent colour.</span></div>
+      <div class="model glass"><b>products</b><span>18 items: price, stock, image URL, JSON gallery, badge, rating, featured flag.</span></div>
+      <div class="model glass"><b>users</b><span>Accounts with hashed passwords. Demo: demo@shopease.ma / password.</span></div>
+      <div class="model glass"><b>reviews</b><span>Approved customer reviews shown on product pages.</span></div>
+      <div class="model glass"><b>orders</b><span>Customer details, totals, status, payment method, linked to user if logged in.</span></div>
+      <div class="model glass"><b>order_items</b><span>Snapshot of each product at checkout (name, image, price, quantity).</span></div>
+      <div class="model glass"><b>contact_messages</b><span>Messages saved from the contact page.</span></div>
+      <div class="model glass"><b>newsletter_subscribers</b><span>Unique e-mails from the footer form.</span></div>
+      <div class="model glass"><b>wishlists</b><span>Favourites (user + product pairs).</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="wrap">ShopEase · mental model — generated for the team. Open this file directly in a browser; it needs no server or internet connection.</div></footer>
+
+<script>
+const FILES = [
+  {id:'index', kind:'page', color:'var(--violet)', name:'index.php', role:'Homepage. Loads categories, featured products and newest products, and builds the animated hero with three floating product cards.',
+   syms:['get_categories()','get_products()','render_product_card()'], when:'Change the homepage sections, hero text/statistics or which products are showcased.'},
+  {id:'shop', kind:'page', color:'var(--violet)', name:'shop.php', role:'Catalogue. Reads GET parameters, builds filters, renders the sidebar, toolbar, product grid and pagination.',
+   syms:['product_where()','get_products()','count_products()','render_pagination()'], when:'Change filters, sorting options, products per page or catalogue layout.'},
+  {id:'product', kind:'page', color:'var(--violet)', name:'product.php', role:'Product detail page. Gallery from the JSON field, rating, stock, add-to-cart form, accordions, reviews and related products.',
+   syms:['get_product_by_slug()','get_reviews()','related_products()'], when:'Change the product page layout, gallery behaviour, tabs or shared button.'},
+  {id:'cart', kind:'page', color:'var(--violet)', name:'cart.php', role:'Cart page and promo-code handling. Shows line items and the sticky summary with subtotal, discount, shipping and total.',
+   syms:['cart_items_html()','cart_totals()','cart_totals_payload()'], when:'Change cart page layout, promo codes (SHOPEASE10) or summary rows.'},
+  {id:'checkout', kind:'page', color:'var(--violet)', name:'checkout.php', role:'Validates customer fields, opens a SQL transaction, writes the order + order items, clears the cart and redirects to confirmation.',
+   syms:['beginTransaction()','orders','order_items'], when:'Change checkout fields, validation rules, payment options or order status.'},
+  {id:'confirm', kind:'page', color:'var(--violet)', name:'order-confirmation.php', role:'Reads $_SESSION[last_order] and displays the order number, lines, totals and delivery details.',
+   syms:['$_SESSION[\'last_order\']'], when:'Change the thank-you page or confirmation content.'},
+  {id:'auth', kind:'page', color:'var(--violet)', name:'login.php · register.php · logout.php', role:'Login and registration forms plus session destruction. Split glass card with a floating product illustration.',
+   syms:['attempt_login()','register_user()','logout_user()'], when:'Change authentication form fields, validation or the demo-account hint.'},
+  {id:'account', kind:'page', color:'var(--violet)', name:'account.php', role:'Protected area: profile header, statistics and order history. Redirects guests to login.',
+   syms:['require_login()','get_user_created_at()'], when:'Change the account dashboard or which customer stats are shown.'},
+  {id:'contact', kind:'page', color:'var(--violet)', name:'contact.php', role:'Contact form, info cards and FAQ accordion. Inserts messages into the database.',
+   syms:['contact_messages','acc__head'], when:'Change contact fields, FAQ questions or contact details.'},
+  {id:'about', kind:'page', color:'var(--violet)', name:'about.php', role:'Static story, values, team (the three group members) and call-to-action.',
+   syms:['$team'], when:'Change the story, team names or values.'},
+
+  {id:'add', kind:'api', color:'var(--cyan)', name:'add-to-cart.php', role:'JSON endpoint called by app.js when an "Ajouter" button is submitted. Verifies CSRF header and returns the fresh drawer HTML + totals.',
+   syms:['csrf_valid_header()','cart_add()','cart_totals_payload()'], when:'Change what happens when a product is added.'},
+  {id:'update', kind:'api', color:'var(--cyan)', name:'update-cart.php', role:'JSON endpoint for quantity +/- and removal from the drawer or cart page.',
+   syms:['cart_update()','cart_remove()'], when:'Change quantity limits or removal behaviour.'},
+  {id:'wish', kind:'api', color:'var(--cyan)', name:'wishlist.php', role:'JSON endpoint toggling a product ID in the session wishlist.',
+   syms:['wishlist_toggle()'], when:'Change favourite behaviour.'},
+  {id:'news', kind:'api', color:'var(--cyan)', name:'newsletter.php', role:'JSON endpoint validating an e-mail and inserting it with INSERT IGNORE (no duplicates).',
+   syms:['INSERT IGNORE'], when:'Change newsletter validation or response message.'},
+
+  {id:'config', kind:'core', color:'var(--violet)', name:'includes/config.php', role:'Bootstraps everything: starts the session, sets timezone, computes BASE_URL, defines constants and creates the CSRF token.',
+   syms:['url()','asset()','CSRF_TOKEN','FREE_SHIPPING_THRESHOLD','PRODUCTS_PER_PAGE'], when:'Change base paths, shipping threshold, page size or session/CSRF setup.'},
+  {id:'db', kind:'core', color:'var(--violet)', name:'includes/db.php', role:'PDO connection singleton. Uses local XAMPP defaults, or TIDB_* environment variables with a TLS attempt and plain fallback.',
+   syms:['env()','db()'], when:'Change database connection logic, host/port defaults or SSL handling.'},
+  {id:'functions', kind:'core', color:'var(--violet)', name:'includes/functions.php', role:'The engine room: escaping, money format, icons, product queries, cart maths, wishlist, authentication, flash messages and reusable HTML fragments.',
+   syms:['e()','money()','product_img()','icon()','get_products()','cart_items()','cart_totals()','render_product_card()','render_pagination()'], when:'Change shared business logic, product queries, cart maths or the product card markup.'},
+  {id:'header', kind:'core', color:'var(--violet)', name:'includes/header.php', role:'Shared <head>, navbar, category dropdown, search overlay, cart drawer, toast stack and flash rendering. Included by every page.',
+   syms:['take_flashes()','cart_items_html()'], when:'Change navigation, logo, search overlay, cart drawer or global metadata.'},
+  {id:'footer', kind:'core', color:'var(--violet)', name:'includes/footer.php', role:'Shared footer with newsletter form, links and script tags (GSAP + ScrollTrigger + app.js). Closes <main>.',
+   syms:['newsletter-form','gsap.min.js'], when:'Change footer links, newsletter form or third-party scripts.'},
+
+  {id:'css', kind:'asset', color:'var(--cyan)', name:'assets/css/style.css', role:'The whole design system: colour variables, glass surfaces, buttons, hero, isometric grid, product cards, forms, pages, responsive breakpoints and reduced-motion rules.',
+   syms:[':root','.glass','@keyframes float','@media (prefers-reduced-motion)'], when:'Change colours, typography, spacing, layout, animations or mobile breakpoints. Start with :root variables.'},
+  {id:'js', kind:'asset', color:'var(--cyan)', name:'assets/js/app.js', role:'Interactions: navbar scroll state, search overlay, cart drawer, AJAX add/update/wishlist/newsletter, toasts, accordions, gallery, quantity stepper, 3D tilt and GSAP ScrollTrigger reveals.',
+   syms:['postJSON()','updateCartUI()','toast()','ScrollTrigger'], when:'Change client-side behaviour, animation timing or event handling.'},
+
+  {id:'sql', kind:'data', color:'var(--amber)', name:'sql/schema.sql', role:'Complete MySQL/TiDB schema plus seed data: 9 tables, 6 categories, 18 products, 10 reviews and the demo user. Use it to recreate the database from scratch.',
+   syms:['CREATE TABLE','INSERT INTO'], when:'Add/change a table, column or seed product. Remember to apply the change to the live database too.'},
+  {id:'env', kind:'data', color:'var(--amber)', name:'.env · .env.example', role:'Documentation of TiDB connection values. Real credentials come from environment variables (locally) or Wasmer secrets (in production); .env is git-ignored.',
+   syms:['TIDB_HOST','TIDB_PASSWORD'], when:'Document new environment variables — never commit real credentials.'},
+  {id:'wasmer', kind:'data', color:'var(--pink)', name:'wasmer.toml · app.yaml', role:'Wasmer Edge deployment: the TOML packages the repo as a PHP/WASI app serving /app on port 8080; the YAML names the app and sets single_concurrency scaling.',
+   syms:['main-args','publishDeployApp'], when:'Change deployment settings, PHP version, start command or app name/region.'},
+  {id:'readme', kind:'data', color:'var(--pink)', name:'README.md', role:'Setup and deployment instructions for XAMPP, local TiDB and Wasmer Edge, plus the feature list and demo credentials.',
+   syms:['Option A / B / C'], when:'Update instructions after changing setup or deployment.'},
+  {id:'docs', kind:'data', color:'var(--pink)', name:'docs/projet.md · Cahier_de_Charge…', role:'The original homework brief and initial cahier des charges. Reference only — not used by the running app.',
+   syms:['projet.md'], when:'Check assignment requirements; not needed for code changes.'}
+];
+
+const RECIPES = [
+  ['Colours, fonts, overall vibe','assets/css/style.css',':root variables (--violet, --cyan, --bg)','css'],
+  ['Add or edit a product','TiDB / sql/schema.sql','products table; image + gallery URLs','sql'],
+  ['Product card look or markup','includes/functions.php','render_product_card()','functions'],
+  ['Navigation, logo, search, cart drawer','includes/header.php','.navbar, .search-overlay, .cart-drawer','header'],
+  ['Add a new page','new root .php + header.php + footer.php','include header/footer, add nav link','header'],
+  ['Homepage sections','index.php','hero, categories, featured, latest','index'],
+  ['Filters, sorting, pagination','shop.php + includes/functions.php','product_where(), product_order()','shop'],
+  ['Cart totals / free shipping','includes/functions.php + includes/config.php','cart_totals(), FREE_SHIPPING_THRESHOLD','functions'],
+  ['Add-to-cart behaviour','assets/js/app.js + add-to-cart.php','data-ajax-cart, postJSON()','js'],
+  ['Quantity / remove buttons','update-cart.php + app.js','[data-qty-action], [data-cart-remove]','update'],
+  ['Promo code','cart.php','SHOPEASE10, $_SESSION[promo_rate]','cart'],
+  ['Checkout fields / validation','checkout.php','$old, $errors, orders insert','checkout'],
+  ['Login / registration','login.php + register.php + functions.php','attempt_login(), register_user()','auth'],
+  ['Animations and scroll effects','assets/js/app.js + style.css','ScrollTrigger, @keyframes','js'],
+  ['Database connection / credentials','includes/db.php + Wasmer secrets','env(), db(), getenv()','db'],
+  ['Contact form / FAQ','contact.php','contact_messages, .faq-item','contact'],
+  ['Newsletter signup','newsletter.php + includes/footer.php','INSERT IGNORE, .newsletter-form','news'],
+  ['Deploy / PHP version / start command','wasmer.toml + app.yaml','main-args, scaling.mode','wasmer'],
+  ['Run instructions / demo account','README.md','Option A / B / C','readme']
+];
+
+const cardsEl = document.getElementById('cards');
+cardsEl.innerHTML = FILES.map(f => `
+  <article class="card glass" data-id="${f.id}" data-kind="${f.kind}" data-search="${(f.name+' '+f.role+' '+f.syms.join(' ')+' '+f.when).toLowerCase()}">
+    <div class="card-head">
+      <div><span class="tag" style="background:color-mix(in srgb,${f.color} 18%,transparent);color:${f.color}">${f.kind}</span>
+        <b style="display:block;margin-top:8px">${f.name.replace(/ /g,' ')}</b></div>
+      <span class="chev">⌄</span>
+    </div>
+    <div class="card-body">
+      <p>${f.role}</p>
+      <div class="cards">${f.syms.map(s=>`<code>${s.replace(/</g,'&lt;')}</code>`).join('')}</div>
+      <div class="when"><strong>Edit this when:</strong> ${f.when}</div>
+    </div>
+  </article>`).join('');
+
+document.querySelectorAll('.card-head').forEach(h => h.addEventListener('click', () => h.parentElement.classList.toggle('open')));
+
+const tbody = document.getElementById('recipes');
+tbody.innerHTML = RECIPES.map(r => `
+  <tr data-target="${r[3]}" data-search="${r.join(' ').toLowerCase()}">
+    <td>${r[0]}</td><td><code>${r[1]}</code></td><td class="muted">${r[2]}</td>
+  </tr>`).join('');
+document.querySelectorAll('#recipes tr').forEach(row => row.addEventListener('click', () => {
+  const card = document.querySelector(`.card[data-id="${row.dataset.target}"]`);
+  if (!card) return;
+  card.classList.add('open');
+  card.scrollIntoView({behavior:'smooth', block:'center'});
+  card.classList.add('flash');
+  setTimeout(() => card.classList.remove('flash'), 900);
+}));
+
+const q = document.getElementById('q');
+let activeFilter = 'all';
+function apply(){
+  const term = q.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('.card').forEach(c => {
+    const okKind = activeFilter === 'all' || c.dataset.kind === activeFilter;
+    const okText = !term || c.dataset.search.includes(term);
+    c.style.display = okKind && okText ? '' : 'none';
+    if (okKind && okText) shown++;
+  });
+  document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  let shownR = 0;
+  document.querySelectorAll('#recipes tr').forEach(r => {
+    const ok = !term || r.dataset.search.includes(term);
+    r.style.display = ok ? '' : 'none';
+    if (ok) shownR++;
+  });
+  document.getElementById('emptyRecipes').style.display = shownR ? 'none' : 'block';
+}
+q.addEventListener('input', apply);
+document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  activeFilter = chip.dataset.filter;
+  apply();
+}));
+</script>
+</body>
+</html>
