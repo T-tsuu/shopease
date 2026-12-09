@@ -69,7 +69,7 @@ account.php, wishlist.php, contact.php, about.php,
 terms.php, privacy.php, 404.php            → pages (PHP)
 add-to-cart.php, update-cart.php,
 wishlist-toggle.php, newsletter.php        → endpoints JSON
-router.php                                 → 404 + blocage des fichiers cachés
+router.php + .htaccess                     → 404 + blocage des fichiers cachés
 includes/config.php, db.php, functions.php,
 security.php, header.php, footer.php       → noyau réutilisable
 assets/css/style.css                       → design system

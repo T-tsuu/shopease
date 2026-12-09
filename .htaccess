@@ -1,0 +1,16 @@
+# Apache (XAMPP) fallback for the PHP built-in server's router.php.
+# Unknown URLs go to 404.php with a clean address bar; real files are untouched.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [R=302,L,QSA]
+
+ErrorDocument 404 /404.php
+
+# Never expose credentials, VCS data or raw config/data files.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+<FilesMatch "\.(env|sql|toml|ya?ml|json|log|ini|conf|sh|bat|ps1)$">
+    Require all denied
+</FilesMatch>
