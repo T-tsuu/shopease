@@ -34,7 +34,10 @@ include __DIR__ . '/includes/header.php';
             <h1>Bonjour, <?= e(explode(' ', $user['name'])[0]) ?></h1>
             <p><?= e($user['email']) ?> · Membre depuis <?= e(date('m/Y', strtotime(get_user_created_at($user['id'])))) ?></p>
         </div>
-        <a class="btn btn--ghost btn--sm" href="<?= url('logout.php') ?>"><?= icon('logout', '', 16) ?> Déconnexion</a>
+        <form method="post" action="<?= url('logout.php') ?>" style="margin-left:auto">
+            <?= csrf_input() ?>
+            <button type="submit" class="btn btn--ghost btn--sm"><?= icon('logout', '', 16) ?> Déconnexion</button>
+        </form>
     </div>
 
     <div class="account-stats">

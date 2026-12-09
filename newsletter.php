@@ -10,6 +10,11 @@ if (!csrf_valid_header()) {
     exit;
 }
 
+if (!throttle_check('newsletter', 5, 600)) {
+    echo json_encode(['ok' => false, 'message' => 'Trop de tentatives d’inscription. Réessayez plus tard.'], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 $email = trim((string) ($_POST['email'] ?? ''));
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     echo json_encode(['ok' => false, 'message' => 'Entrez une adresse e-mail valide.'], JSON_UNESCAPED_UNICODE);

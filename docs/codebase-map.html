@@ -257,6 +257,8 @@ const FILES = [
 
   {id:'config', kind:'core', color:'var(--violet)', name:'includes/config.php', role:'Bootstraps everything: starts the session, sets timezone, computes BASE_URL, defines constants and creates the CSRF token.',
    syms:['url()','asset()','CSRF_TOKEN','FREE_SHIPPING_THRESHOLD','PRODUCTS_PER_PAGE'], when:'Change base paths, shipping threshold, page size or session/CSRF setup.'},
+  {id:'security', kind:'core', color:'var(--violet)', name:'includes/security.php', role:'Security baseline loaded before the session: cookie flags, strict session mode, security headers and the per-session rate limiter.',
+   syms:['throttle_check()','throttle_reset()','Content-Security-Policy'], when:'Change rate limits, cookie settings or HTTP security headers. See docs/SECURITY.md.'},
   {id:'db', kind:'core', color:'var(--violet)', name:'includes/db.php', role:'PDO connection singleton. Uses local XAMPP defaults, or TIDB_* environment variables with a TLS attempt and plain fallback.',
    syms:['env()','db()'], when:'Change database connection logic, host/port defaults or SSL handling.'},
   {id:'functions', kind:'core', color:'var(--violet)', name:'includes/functions.php', role:'The engine room: escaping, DZD money format, icons, product queries, cart maths, wishlist, authentication, flash messages and reusable HTML fragments.',
@@ -302,6 +304,8 @@ const RECIPES = [
   ['Contact form / FAQ','contact.php','contact_messages, .faq-item','contact'],
   ['Favourites page / heart buttons','wishlist.php + wishlist-toggle.php + app.js','wishlist_items(), data-wish','wishlist'],
   ['Newsletter signup','newsletter.php + includes/footer.php','INSERT IGNORE, .newsletter-form','news'],
+  ['Rate limits / session security / headers','includes/security.php + config.php','throttle_check(), session_set_cookie_params()','security'],
+  ['Security audit and remaining gaps','docs/SECURITY.md','fixed vs remaining','security'],
   ['Legal pages / consent checkboxes','terms.php + privacy.php + register.php','Loi 18-07 / Loi 25-11, terms, privacy','privacy'],
   ['Deploy / PHP version / start command','wasmer.toml + app.yaml','main-args, scaling.mode','wasmer'],
   ['Run instructions / demo account','README.md','Option A / B / C','readme']

@@ -6,6 +6,8 @@ declare(strict_types=1);
  * Everything the app needs before anything else: session, paths, CSRF token.
  */
 
+require_once __DIR__ . '/security.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }

@@ -12,6 +12,19 @@ function e($value): string
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
+/**
+ * Allow a small, fixed set of formatting tags in trusted product descriptions,
+ * and strip attributes that could carry scripts or event handlers.
+ */
+function safe_html(string $html): string
+{
+    $allowed = '<p><br><strong><b><em><i><ul><ol><li><a>';
+    $clean = strip_tags($html, $allowed);
+    $clean = preg_replace('/\son[a-z]+\s*=\s*(["\']).*?\1/is', '', $clean) ?? $clean;
+    $clean = preg_replace('/\shref\s*=\s*(["\'])\s*javascript:.*?\1/is', '', $clean) ?? $clean;
+    return $clean;
+}
+
 function money($value): string
 {
     return number_format((float) $value, 0, ',', ' ') . ' DZD';
@@ -559,12 +572,14 @@ function attempt_login(string $email, string $password): array
         return ['ok' => false, 'message' => 'Adresse e-mail ou mot de passe incorrect.'];
     }
 
+    session_regenerate_id(true);
     $_SESSION['user'] = [
         'id'    => (int) $user['id'],
         'name'  => $user['name'],
         'email' => $user['email'],
         'role'  => $user['role'],
     ];
+    throttle_reset('login');
     return ['ok' => true, 'message' => 'Bon retour parmi nous !'];
 }
 
@@ -591,12 +606,14 @@ function register_user(string $name, string $email, string $password, string $ph
         ($terms && $privacy) ? date('Y-m-d H:i:s') : null,
     ]);
 
+    session_regenerate_id(true);
     $_SESSION['user'] = [
         'id'    => (int) db()->lastInsertId(),
         'name'  => trim($name),
         'email' => $email,
         'role'  => 'customer',
     ];
+    throttle_reset('register');
     return ['ok' => true, 'message' => 'Votre compte est prêt. Bienvenue !'];
 }
 

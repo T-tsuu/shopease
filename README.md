@@ -41,6 +41,10 @@ Note : éviter de changer `locality.regions` sur une app existante (une région 
 
 Ouvrez [`docs/codebase-map.html`](docs/codebase-map.html) dans un navigateur : carte interactive des fichiers, flux d'une requête, modèle de données et index « où changer quoi ? ». Aucun serveur n'est nécessaire.
 
+## Sécurité
+
+[`docs/SECURITY.md`](docs/SECURITY.md) documente l'audit (limitations de débit, rotation de session, cookies, en-têtes, CSRF, XSS), ce qui a été corrigé et ce qui reste à faire avant une mise en production réelle.
+
 ## Fonctionnalités
 
 - Accueil avec hero animé, catégories, sélection et nouveautés

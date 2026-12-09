@@ -241,6 +241,18 @@
         }
     });
 
+    /* --------------------------- Share button --------------------------- */
+    qs('#shareProduct')?.addEventListener('click', async () => {
+        try {
+            if (navigator.share) {
+                await navigator.share({ title: document.title, url: location.href });
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(location.href);
+                toast('Lien copié dans le presse-papiers.');
+            }
+        } catch (err) { /* partage annulé */ }
+    });
+
     /* ---------------------- Product gallery / tabs ---------------------- */
     document.addEventListener('click', e => {
         const step = e.target.closest('[data-stepper] [data-step]');

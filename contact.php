@@ -12,6 +12,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (!csrf_valid_post()) {
         $errors[] = 'Session expirée, veuillez réessayer.';
+    } elseif (!throttle_check('contact', 3, 600)) {
+        $errors[] = 'Trop de messages envoyés. Réessayez dans quelques minutes.';
     }
     if (mb_strlen($old['name']) < 2) $errors[] = 'Indiquez votre nom.';
     if (!filter_var($old['email'], FILTER_VALIDATE_EMAIL)) $errors[] = 'Indiquez une adresse e-mail valide.';

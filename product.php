@@ -119,7 +119,7 @@ include __DIR__ . '/includes/header.php';
             <div class="acc">
                 <div class="acc__item is-open">
                     <button type="button" class="acc__head">Description <?= icon('chevron-down', '', 17) ?></button>
-                    <div class="acc__panel"><?= $product['description'] ?></div>
+                    <div class="acc__panel"><?= safe_html((string) $product['description']) ?></div>
                 </div>
                 <div class="acc__item">
                     <button type="button" class="acc__head">Caractéristiques <?= icon('chevron-down', '', 17) ?></button>
@@ -177,18 +177,5 @@ include __DIR__ . '/includes/header.php';
     </div>
 </section>
 <?php endif; ?>
-
-<script>
-document.getElementById('shareProduct')?.addEventListener('click', async function () {
-    try {
-        if (navigator.share) {
-            await navigator.share({ title: document.title, url: location.href });
-        } else {
-            await navigator.clipboard.writeText(location.href);
-            alert('Lien copié dans le presse-papiers.');
-        }
-    } catch (e) { /* partage annulé */ }
-});
-</script>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

@@ -27,6 +27,8 @@ $old         = [
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_valid_post()) {
         $errors[] = 'Session expirée, veuillez réessayer.';
+    } elseif (!throttle_check('checkout', 5, 600)) {
+        $errors[] = 'Trop de tentatives de commande. Réessayez dans quelques minutes.';
     }
 
     foreach ($old as $key => $default) {

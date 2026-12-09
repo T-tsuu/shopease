@@ -21,15 +21,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!csrf_valid_post()) {
         $errors[] = 'Session expirée, veuillez réessayer.';
+    } elseif (!throttle_check('register', 5, 600)) {
+        $errors[] = 'Trop de tentatives d’inscription. Réessayez dans quelques minutes.';
+    }
+    if (strlen($password) < 8 || !preg_match('/[A-Za-z]/', $password) || !preg_match('/[0-9]/', $password)) {
+        $errors[] = 'Le mot de passe doit contenir au moins 8 caractères, dont une lettre et un chiffre.';
     }
     if (mb_strlen($old['name']) < 2) {
         $errors[] = 'Indiquez votre nom (2 caractères minimum).';
     }
     if (!filter_var($old['email'], FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Indiquez une adresse e-mail valide.';
-    }
-    if (strlen($password) < 6) {
-        $errors[] = 'Le mot de passe doit contenir au moins 6 caractères.';
     }
     if ($password !== $confirm) {
         $errors[] = 'Les deux mots de passe ne correspondent pas.';
@@ -84,7 +86,7 @@ include __DIR__ . '/includes/header.php';
                     </div>
                     <div class="field">
                         <label for="regPassword">Mot de passe</label>
-                        <input class="input" id="regPassword" type="password" name="password" required autocomplete="new-password" placeholder="6 caractères minimum">
+                        <input class="input" id="regPassword" type="password" name="password" required autocomplete="new-password" placeholder="8 caractères, lettre et chiffre">
                     </div>
                     <div class="field">
                         <label for="regConfirm">Confirmer</label>

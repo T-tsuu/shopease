@@ -14,6 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim((string) ($_POST['email'] ?? ''));
     if (!csrf_valid_post()) {
         $error = 'Session expirée, veuillez réessayer.';
+    } elseif (!throttle_check('login', 5, 300)) {
+        $error = 'Trop de tentatives de connexion. Réessayez dans quelques minutes.';
     } else {
         $result = attempt_login($email, (string) ($_POST['password'] ?? ''));
         if ($result['ok']) {
