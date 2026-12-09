@@ -51,6 +51,7 @@ Ouvrez [`docs/codebase-map.html`](docs/codebase-map.html) dans un navigateur : c
 - Commande : formulaire validé, transaction SQL, confirmation par e-mail simulée
 - Comptes clients : inscription, connexion, historique de commandes
 - Favoris : bouton cœur sur chaque produit et page dédiée `wishlist.php` (favoris conservés en session)
+- Pages légales : `terms.php` et `privacy.php` (Loi n° 18-07 du 10 juin 2018 modifiée par la Loi n° 25-11 du 24 juillet 2025) ; consentements cochés à l'inscription et enregistrés dans `users`
 - Contact (messages enregistrés en base), FAQ, newsletter, page À propos
 
 **Compte de démonstration :** `demo@shopease.ma` / `password`
@@ -60,7 +61,8 @@ Ouvrez [`docs/codebase-map.html`](docs/codebase-map.html) dans un navigateur : c
 ```
 index.php, shop.php, product.php, cart.php, checkout.php,
 order-confirmation.php, login.php, register.php, logout.php,
-account.php, wishlist.php, contact.php, about.php  → pages (PHP)
+account.php, wishlist.php, contact.php, about.php,
+terms.php, privacy.php                        → pages (PHP)
 add-to-cart.php, update-cart.php,
 wishlist-toggle.php, newsletter.php        → endpoints JSON
 includes/config.php, db.php, functions.php,

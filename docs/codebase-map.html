@@ -203,7 +203,7 @@
     <div class="models">
       <div class="model glass"><b>categories</b><span>6 departments (Tech, Mode…), each with icon + accent colour.</span></div>
       <div class="model glass"><b>products</b><span>18 items: price, stock, image URL, JSON gallery, badge, rating, featured flag.</span></div>
-      <div class="model glass"><b>users</b><span>Accounts with hashed passwords. Demo: demo@shopease.ma / password.</span></div>
+      <div class="model glass"><b>users</b><span>Accounts with hashed passwords and recorded consent (terms_accepted, privacy_accepted, consent_at). Demo: demo@shopease.ma / password.</span></div>
       <div class="model glass"><b>reviews</b><span>Approved customer reviews shown on product pages.</span></div>
       <div class="model glass"><b>orders</b><span>Customer details, totals, status, payment method, linked to user if logged in.</span></div>
       <div class="model glass"><b>order_items</b><span>Snapshot of each product at checkout (name, image, price, quantity).</span></div>
@@ -239,6 +239,10 @@ const FILES = [
    syms:['contact_messages','acc__head'], when:'Change contact fields, FAQ questions or contact details.'},
   {id:'about', kind:'page', color:'var(--violet)', name:'about.php', role:'Static story, values, team (the three group members) and call-to-action.',
    syms:['$team'], when:'Change the story, team names or values.'},
+  {id:'terms', kind:'page', color:'var(--violet)', name:'terms.php', role:'Terms of use and sale: account, prices in DZD, orders, delivery, personal data, liability and Algerian law.',
+   syms:['Loi 18-07','Loi 25-11','privacy.php'], when:'Update legal terms or contact details.'},
+  {id:'privacy', kind:'page', color:'var(--violet)', name:'privacy.php', role:'Privacy policy written under Algerian law 18-07 (2018) as amended by law 25-11 (2025): data collected, purposes, recipients, retention and rights.',
+   syms:['responsable de traitement','ANPDP','consentement'], when:'Update the privacy policy or data-handling practices.'},
 
   {id:'add', kind:'api', color:'var(--cyan)', name:'add-to-cart.php', role:'JSON endpoint called by app.js when an "Ajouter" button is submitted. Verifies CSRF header and returns the fresh drawer HTML + totals.',
    syms:['csrf_valid_header()','cart_add()','cart_totals_payload()'], when:'Change what happens when a product is added.'},
@@ -298,6 +302,7 @@ const RECIPES = [
   ['Contact form / FAQ','contact.php','contact_messages, .faq-item','contact'],
   ['Favourites page / heart buttons','wishlist.php + wishlist-toggle.php + app.js','wishlist_items(), data-wish','wishlist'],
   ['Newsletter signup','newsletter.php + includes/footer.php','INSERT IGNORE, .newsletter-form','news'],
+  ['Legal pages / consent checkboxes','terms.php + privacy.php + register.php','Loi 18-07 / Loi 25-11, terms, privacy','privacy'],
   ['Deploy / PHP version / start command','wasmer.toml + app.yaml','main-args, scaling.mode','wasmer'],
   ['Run instructions / demo account','README.md','Option A / B / C','readme']
 ];

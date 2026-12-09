@@ -442,6 +442,28 @@ ul { margin: 0; padding-left: 20px; }
 .review p { font-size: .86rem; color: var(--muted); margin-top: 6px; }
 
 /* --------------------------------------------------------------------------
+   Legal pages
+   -------------------------------------------------------------------------- */
+.legal-layout { display: grid; grid-template-columns: 260px 1fr; gap: 26px; align-items: start; }
+.legal-nav { padding: 22px; position: sticky; top: 100px; display: grid; gap: 10px; }
+.legal-nav strong { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: var(--faint); margin-bottom: 6px; }
+.legal-nav a { font-size: .84rem; color: var(--muted); transition: .25s var(--ease); }
+.legal-nav a:hover { color: var(--cyan); transform: translateX(4px); }
+.legal-content { padding: clamp(24px, 4vw, 46px); }
+.legal-section { padding: 24px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 100px; }
+.legal-section:first-of-type { padding-top: 8px; }
+.legal-section:last-child { border-bottom: 0; padding-bottom: 0; }
+.legal-section h2 { font-size: 1.3rem; margin-bottom: 12px; }
+.legal-section p, .legal-section li { color: var(--muted); font-size: .9rem; }
+.legal-section p + p { margin-top: 12px; }
+.legal-section ul { margin: 12px 0 0; padding-left: 20px; }
+.legal-section li { margin-bottom: 8px; }
+.legal-section strong { color: var(--text); }
+.legal-section a { color: var(--violet-soft); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.legal-section a:hover { color: var(--cyan); }
+.legal-content .notice { margin-bottom: 20px; }
+
+/* --------------------------------------------------------------------------
    Forms
    -------------------------------------------------------------------------- */
 .field { display: grid; gap: 8px; }
@@ -456,6 +478,12 @@ ul { margin: 0; padding-left: 20px; }
 .input::placeholder, .field input::placeholder, .field textarea::placeholder { color: var(--muted-2); }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--violet); background: rgba(255,255,255,.07); box-shadow: 0 0 0 4px rgba(124,92,255,.12); }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.consents { display: grid; gap: 10px; margin-top: 22px; padding: 16px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid var(--border); }
+.consent { display: flex; align-items: flex-start; gap: 11px; font-size: .78rem; line-height: 1.5; color: var(--muted); cursor: pointer; }
+.consent input { accent-color: var(--violet); width: 17px; height: 17px; margin-top: 2px; flex: none; }
+.consent a { color: var(--violet-soft); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.consent a:hover { color: var(--cyan); }
+.consent strong { color: var(--text); font-weight: 700; }
 
 /* --------------------------------------------------------------------------
    Cart page / checkout / confirmation
@@ -601,6 +629,8 @@ ul { margin: 0; padding-left: 20px; }
 .footer__trust span { display: inline-flex; align-items: center; gap: 6px; }
 .footer__trust .icon { color: var(--cyan); }
 .footer__bottom { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); font-size: .76rem; color: var(--muted-2); }
+.footer__bottom a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.footer__bottom a:hover { color: var(--cyan); }
 .footer__payments { display: flex; gap: 8px; }
 .footer__payments span { padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); font-size: .7rem; font-weight: 700; }
 
@@ -630,7 +660,8 @@ ul { margin: 0; padding-left: 20px; }
     .pdp__gallery { max-width: 620px; margin-inline: auto; width: 100%; }
     .cart-layout, .checkout-layout { grid-template-columns: 1fr; }
     .summary { position: static; }
-    .contact-grid, .about-story { grid-template-columns: 1fr; }
+    .contact-grid, .about-story, .legal-layout { grid-template-columns: 1fr; }
+    .legal-nav { position: static; }
     .auth-card { grid-template-columns: 1fr; }
     .auth-card__art { display: none; }
 }

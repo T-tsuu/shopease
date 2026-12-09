@@ -132,7 +132,7 @@ include __DIR__ . '/includes/header.php';
                     </div>
                     <div class="field">
                         <label for="coPhone">Téléphone *</label>
-                        <input class="input" id="coPhone" type="tel" name="phone" value="<?= e($old['phone']) ?>" required autocomplete="tel" placeholder="+212 6XX XXX XXX">
+                        <input class="input" id="coPhone" type="tel" name="phone" value="<?= e($old['phone']) ?>" required autocomplete="tel" placeholder="+213 6XX XXX XXX">
                     </div>
                 </div>
             </section>

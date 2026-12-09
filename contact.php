@@ -86,7 +86,7 @@ include __DIR__ . '/includes/header.php';
             </div>
             <div class="info-card">
                 <div class="info-card__icon"><?= icon('phone', '', 20) ?></div>
-                <div><strong>Appelez-nous</strong><p>+212 5 00 00 00 00<br>Lun – Ven, 9 h – 18 h</p></div>
+                <div><strong>Appelez-nous</strong><p>+213 5 00 00 00 00<br>Lun – Ven, 9 h – 18 h</p></div>
             </div>
             <div class="info-card">
                 <div class="info-card__icon"><?= icon('map-pin', '', 20) ?></div>

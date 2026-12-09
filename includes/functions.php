@@ -568,7 +568,7 @@ function attempt_login(string $email, string $password): array
     return ['ok' => true, 'message' => 'Bon retour parmi nous !'];
 }
 
-function register_user(string $name, string $email, string $password, string $phone = ''): array
+function register_user(string $name, string $email, string $password, string $phone = '', bool $terms = false, bool $privacy = false): array
 {
     $email = mb_strtolower(trim($email));
     $stmt = db()->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
@@ -578,13 +578,17 @@ function register_user(string $name, string $email, string $password, string $ph
     }
 
     $insert = db()->prepare(
-        'INSERT INTO users (name, email, password, phone, role) VALUES (?, ?, ?, ?, "customer")'
+        'INSERT INTO users (name, email, password, phone, role, terms_accepted, privacy_accepted, consent_at)
+         VALUES (?, ?, ?, ?, "customer", ?, ?, ?)'
     );
     $insert->execute([
         trim($name),
         $email,
         password_hash($password, PASSWORD_DEFAULT),
         trim($phone) !== '' ? trim($phone) : null,
+        $terms ? 1 : 0,
+        $privacy ? 1 : 0,
+        ($terms && $privacy) ? date('Y-m-d H:i:s') : null,
     ]);
 
     $_SESSION['user'] = [

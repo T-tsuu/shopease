@@ -51,6 +51,7 @@
 
     <div class="container footer__bottom">
         <p>© <?= date('Y') ?> ShopEase. Tous droits réservés.</p>
+        <p><a href="<?= url('terms.php') ?>">Conditions générales</a> · <a href="<?= url('privacy.php') ?>">Politique de confidentialité</a></p>
         <p>Fait avec soin par Laabassi Moustafa, Ikhlef Maissoun &amp; Benechikh Nihad.</p>
         <div class="footer__payments">
             <span>VISA</span><span>Mastercard</span><span>PayPal</span>

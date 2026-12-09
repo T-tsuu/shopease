@@ -54,9 +54,12 @@ CREATE TABLE `users` (
   `phone` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `role` enum('customer','admin') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'customer',
   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
+  `terms_accepted` tinyint(1) NOT NULL DEFAULT '0',
+  `privacy_accepted` tinyint(1) NOT NULL DEFAULT '0',
+  `consent_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */,
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=30001;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=60001;
 
 DROP TABLE IF EXISTS `reviews`;
 CREATE TABLE `reviews` (
@@ -95,7 +98,7 @@ CREATE TABLE `orders` (
   PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */,
   KEY `idx_orders_user` (`user_id`),
   UNIQUE KEY `order_number` (`order_number`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=4000001;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=4030001;
 
 DROP TABLE IF EXISTS `order_items`;
 CREATE TABLE `order_items` (
@@ -109,7 +112,7 @@ CREATE TABLE `order_items` (
   `subtotal` decimal(10,2) NOT NULL,
   PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */,
   KEY `idx_order_items_order` (`order_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=4000001;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=4030001;
 
 DROP TABLE IF EXISTS `contact_messages`;
 CREATE TABLE `contact_messages` (
@@ -130,7 +133,7 @@ CREATE TABLE `newsletter_subscribers` (
   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`) /*T![clustered_index] CLUSTERED */,
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=2000001;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci AUTO_INCREMENT=2030001;
 
 DROP TABLE IF EXISTS `wishlists`;
 CREATE TABLE `wishlists` (
@@ -171,7 +174,7 @@ INSERT INTO `products` (`id`, `category_id`, `name`, `slug`, `short_description`
 ('18', '6', 'Active Resistance Bands', 'active-resistance-bands', 'Bandes de résistance semi-élastiques', '<p>Entraînez-vous partout avec ces bandes de résistance légères et robustes. Idéales pour le renforcement musculaire et la mobilité.</p><ul><li>Lot de 5 niveaux de résistance</li><li>Latex naturel durable sans odeur</li><li>Poignées rembourrées incluses</li><li>Sac de transport et guide d\'exercices</li></ul>', '3362.00', '4306.00', '44', 'SPO-ACTI-018', 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?auto=format&fit=crop&w=900&q=80', '[\"https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?auto=format&fit=crop&w=900&q=80\", \"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80\", \"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80\"]', '-22%', '4.9', '0', '1', '2026-12-07 22:19:40', '2026-12-08 13:42:36');
 
 -- Data: users (1 rows)
-INSERT INTO `users` (`id`, `name`, `email`, `password`, `phone`, `role`, `created_at`) VALUES ('1', 'Compte Démo', 'demo@shopease.ma', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+212 600 000 000', 'customer', '2026-12-07 22:19:50');
+INSERT INTO `users` (`id`, `name`, `email`, `password`, `phone`, `role`, `created_at`, `terms_accepted`, `privacy_accepted`, `consent_at`) VALUES ('1', 'Compte Démo', 'demo@shopease.ma', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '+213 600 000 000', 'customer', '2026-12-07 22:19:50', '1', '1', '2026-12-08 00:00:00');
 
 -- Data: reviews (10 rows)
 INSERT INTO `reviews` (`id`, `product_id`, `user_id`, `author_name`, `rating`, `comment`, `is_approved`, `created_at`) VALUES ('1', '1', NULL, 'Yasmine B.', '5', 'Livraison ultra rapide et son vraiment bluffant. Le casque devient mon compagnon de bus quotidien !', '1', '2026-12-07 22:19:47'),
@@ -184,4 +187,13 @@ INSERT INTO `reviews` (`id`, `product_id`, `user_id`, `author_name`, `rating`, `
 ('8', '13', NULL, 'Sofia A.', '5', 'Le sérum a vraiment illuminé mon teint en deux semaines. Texture agréable.', '1', '2026-12-07 22:19:50'),
 ('9', '16', NULL, 'Omar D.', '5', 'Tapis antidérapant et bien amorti, parfait pour mes séances à la maison.', '1', '2026-12-07 22:19:50'),
 ('10', '17', NULL, 'Inès C.', '4', 'Gourde vraiment isotherme, l’eau reste froide toute la journée.', '1', '2026-12-07 22:19:50');
+
+-- Data: orders (2 rows)
+INSERT INTO `orders` (`id`, `order_number`, `user_id`, `customer_name`, `email`, `phone`, `address_line`, `city`, `postal_code`, `country`, `notes`, `subtotal`, `shipping_fee`, `discount`, `total`, `payment_method`, `status`, `created_at`) VALUES ('4000001', 'SE-20261208-EF0C3C', NULL, 'Moustafa', 'laabassi.moustafa7@gmail.com', '+213795114626', 'cite 500 logts bl 11 n 108, sidi amar, annaba', 'Annaba', '23005', 'Algeria', NULL, '4036.00', '392.00', '0.00', '4428.00', 'card', 'pending', '2026-12-08 14:08:26'),
+('4000002', 'SE-20261208-7A6388', '1', 'Compte Démo', 'demo@shopease.ma', '+213795114626', 'cite 500 logts bl 11 n 108, sidi amar, annaba', 'Annaba', '23005', 'Algeria', NULL, '9410.00', '0.00', '0.00', '9410.00', 'cod', 'pending', '2026-12-08 15:22:50');
+
+-- Data: order_items (3 rows)
+INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `product_name`, `product_image`, `price`, `quantity`, `subtotal`) VALUES ('4000001', '4000001', '16', 'Flex Yoga Mat', 'https://images.unsplash.com/photo-1592432678016-e910b452f9a2?auto=format&fit=crop&w=900&q=80', '4036.00', '1', '4036.00'),
+('4000002', '4000002', '18', 'Active Resistance Bands', 'https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?auto=format&fit=crop&w=900&q=80', '3362.00', '2', '6724.00'),
+('4000003', '4000002', '17', 'Hydro Bottle', 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=80', '2686.00', '1', '2686.00');
 

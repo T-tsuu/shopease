@@ -9,6 +9,8 @@ if (is_logged_in()) {
 $page_title = 'Créer un compte';
 $errors = [];
 $old = ['name' => '', 'email' => '', 'phone' => ''];
+$acceptTerms = false;
+$acceptPrivacy = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($old as $key => $value) {
@@ -32,9 +34,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($password !== $confirm) {
         $errors[] = 'Les deux mots de passe ne correspondent pas.';
     }
+    $acceptTerms   = !empty($_POST['terms']);
+    $acceptPrivacy = !empty($_POST['privacy']);
+    if (!$acceptTerms) {
+        $errors[] = 'Vous devez accepter les conditions générales et la politique de traitement des données (Loi 18-07 / Loi 25-11).';
+    }
+    if (!$acceptPrivacy) {
+        $errors[] = 'Vous devez confirmer avoir lu la politique de confidentialité.';
+    }
 
     if (!$errors) {
-        $result = register_user($old['name'], $old['email'], $password, $old['phone']);
+        $result = register_user($old['name'], $old['email'], $password, $old['phone'], $acceptTerms, $acceptPrivacy);
         if ($result['ok']) {
             set_flash('success', $result['message']);
             redirect('account.php');
@@ -70,7 +80,7 @@ include __DIR__ . '/includes/header.php';
                     </div>
                     <div class="field field--full">
                         <label for="regPhone">Téléphone (facultatif)</label>
-                        <input class="input" id="regPhone" type="tel" name="phone" value="<?= e($old['phone']) ?>" autocomplete="tel" placeholder="+212 6XX XXX XXX">
+                        <input class="input" id="regPhone" type="tel" name="phone" value="<?= e($old['phone']) ?>" autocomplete="tel" placeholder="+213 6XX XXX XXX">
                     </div>
                     <div class="field">
                         <label for="regPassword">Mot de passe</label>
@@ -81,6 +91,18 @@ include __DIR__ . '/includes/header.php';
                         <input class="input" id="regConfirm" type="password" name="confirm" required autocomplete="new-password" placeholder="Répétez le mot de passe">
                     </div>
                 </div>
+
+                <div class="consents">
+                    <label class="consent">
+                        <input type="checkbox" name="terms" value="1" required <?= (!empty($_POST) && $acceptTerms) ? 'checked' : '' ?>>
+                        <span>J'ai lu et j'accepte les <a href="<?= url('terms.php') ?>" target="_blank" rel="noopener">conditions générales d'utilisation et de vente</a>, ainsi que la politique de traitement des données prévue par la <strong>Loi n° 18-07 du 10 juin 2018</strong> modifiée et complétée par la <strong>Loi n° 25-11 du 24 juillet 2025</strong>.</span>
+                    </label>
+                    <label class="consent">
+                        <input type="checkbox" name="privacy" value="1" required <?= (!empty($_POST) && $acceptPrivacy) ? 'checked' : '' ?>>
+                        <span>J'ai lu la <a href="<?= url('privacy.php') ?>" target="_blank" rel="noopener">politique de confidentialité</a> et je consens au traitement de mes données personnelles pour la création et la gestion de mon compte.</span>
+                    </label>
+                </div>
+
                 <button class="btn btn--primary btn--block" type="submit" style="margin-top:24px;height:52px">
                     Créer mon compte <?= icon('arrow-right', '', 17) ?>
                 </button>
