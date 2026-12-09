@@ -21,6 +21,7 @@ Scope: the PHP application as delivered for the web-design class ( December 2026
 | 13 | No DPO appointed and no ANPDP declaration | Legal | Remaining | Required for a real operator under Loi 18-07 / Loi 25-11; out of scope for a class project. |
 | 14 | Database account is not least-privilege | Low | Remaining | Production should use a dedicated user limited to the `shopease` schema. |
 | 15 | No login attempt logging / alerting | Low | Remaining | Edge logs exist, but there is no application-level audit trail. |
+| 16 | Hidden files and raw config/data files were publicly downloadable (`.env`, `sql/schema.sql`, `wasmer.toml`, …) | Critical | **Fixed** | `router.php` now returns the 404 page for any path containing a dotfile segment or a sensitive extension (`.env`, `.sql`, `.toml`, `.yaml`, `.json`, `.log`, …). |
 
 ## Controls already in place (unchanged)
 
