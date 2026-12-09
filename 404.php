@@ -31,12 +31,12 @@ include __DIR__ . '/includes/header.php';
         </form>
 
         <div class="notfound__links">
-            <a class="notfound__link glass" href="<?= url() ?>"><?= icon('home', '', 20) ?><span><strong>Accueil</strong><small>Repartir du début</small></span></a>
-            <a class="notfound__link glass" href="<?= url('shop.php') ?>"><?= icon('layers', '', 20) ?><span><strong>Boutique</strong><small>Voir tous les produits</small></span></a>
-            <a class="notfound__link glass" href="<?= url('wishlist.php') ?>"><?= icon('heart', '', 20) ?><span><strong>Favoris</strong><small>Retrouver vos envies</small></span></a>
-            <a class="notfound__link glass" href="<?= url('contact.php') ?>"><?= icon('chat', '', 20) ?><span><strong>Contact</strong><small>On vous aide à trouver</small></span></a>
-            <a class="notfound__link glass" href="<?= url('about.php') ?>"><?= icon('sparkles', '', 20) ?><span><strong>À propos</strong><small>Découvrir ShopEase</small></span></a>
-            <a class="notfound__link glass" href="<?= url('shop.php?category=tech') ?>"><?= icon('cpu', '', 20) ?><span><strong>Tech</strong><small>Catégorie populaire</small></span></a>
+            <a class="notfound__link" href="<?= url() ?>"><?= icon('home', '', 20) ?><span><strong>Accueil</strong><small>Repartir du début</small></span></a>
+            <a class="notfound__link" href="<?= url('shop.php') ?>"><?= icon('layers', '', 20) ?><span><strong>Boutique</strong><small>Voir tous les produits</small></span></a>
+            <a class="notfound__link" href="<?= url('wishlist.php') ?>"><?= icon('heart', '', 20) ?><span><strong>Favoris</strong><small>Retrouver vos envies</small></span></a>
+            <a class="notfound__link" href="<?= url('contact.php') ?>"><?= icon('chat', '', 20) ?><span><strong>Contact</strong><small>On vous aide à trouver</small></span></a>
+            <a class="notfound__link" href="<?= url('about.php') ?>"><?= icon('sparkles', '', 20) ?><span><strong>À propos</strong><small>Découvrir ShopEase</small></span></a>
+            <a class="notfound__link" href="<?= url('shop.php?category=tech') ?>"><?= icon('cpu', '', 20) ?><span><strong>Tech</strong><small>Catégorie populaire</small></span></a>
         </div>
     </div>
 </section>
