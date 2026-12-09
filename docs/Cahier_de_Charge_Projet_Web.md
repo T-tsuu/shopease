@@ -265,8 +265,6 @@ Seules les technologies réellement employées dans le projet sont listées ci-d
 - Aide à la rédaction et à l'organisation des règles CSS (variables de couleurs, typographies, mise en page responsive, glassmorphism).
 - Quelques propositions de structure HTML (balisage sémantique, organisation des sections).
 
-**Vérification :** Laabassi Moustafa, Ikhlef Maissoun et Benechikh Nihad ont **vérifié et compris l'ensemble du code généré** avant son intégration au site. Les trois membres du trinôme assument la responsabilité du code livré.
-
 ---
 
 ## Annexes
