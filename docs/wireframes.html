@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopEase — Maquettes / Wireframes</title>
+<style>
+  @page { size: A4 landscape; margin: 12mm; }
+  :root{
+    --bg:#070814; --panel:#0b0d1f; --text:#f4f5ff; --muted:#9aa1c0;
+    --violet:#7c5cff; --cyan:#00e5c4; --pink:#ff6b9d; --amber:#f5a524;
+    --line:rgba(255,255,255,.16); --glass:rgba(255,255,255,.055);
+  }
+  *{box-sizing:border-box}
+  body{margin:0 auto;max-width:1400px;padding:36px 30px 60px;background:#f8fafc;color:#1e293b;
+       font:14px/1.5 "Segoe UI",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h1{font-size:26px;margin:0;color:#111827;letter-spacing:-.02em}
+  h2{font-size:16px;margin:0 0 6px;color:#312e81}
+  p.intro{max-width:850px;color:#64748b;margin:10px 0 26px}
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#ede9fe;color:#5b21b6;font-size:11px;font-weight:700}
+  .screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:20px}
+  figure{margin:0;break-inside:avoid}
+  figcaption{font-weight:700;font-size:12px;color:#4338ca;margin-bottom:7px;display:flex;justify-content:space-between}
+  figcaption span{font-weight:400;color:#64748b}
+  .wf{background:var(--bg);border:1px solid rgba(124,92,255,.3);border-radius:16px;padding:14px;color:var(--text);
+      box-shadow:0 18px 40px rgba(15,23,42,.18);font:10px/1.35 "Segoe UI",Arial,sans-serif;min-height:330px}
+  .b{border:1px dashed var(--line);background:var(--glass);border-radius:7px;padding:5px 7px;color:var(--muted)}
+  .b.solid{border-style:solid;background:rgba(255,255,255,.09);color:var(--text)}
+  .b.cta{border:none;background:linear-gradient(100deg,var(--violet),var(--cyan));color:#070814;font-weight:700}
+  .b.violet{border-color:rgba(124,92,255,.5);color:#c4b5fd}
+  .b.cyan{border-color:rgba(0,229,196,.45);color:#99f6e4}
+  .b.pink{border-color:rgba(255,107,157,.45);color:#fbcfe8}
+  .row{display:flex;gap:6px;align-items:center}
+  .col{display:flex;flex-direction:column;gap:6px}
+  .grow{flex:1}
+  .nav{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+  .nav .logo{font-weight:700;color:#fff;padding:4px 8px;border-radius:8px;background:linear-gradient(135deg,var(--violet),var(--cyan));color:#070814}
+  .nav .links{display:flex;gap:9px;color:var(--muted);font-size:9px}
+  .nav .icons{margin-left:auto;display:flex;gap:5px}
+  .nav .icons i{width:18px;height:18px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;font-style:normal}
+  .grid{display:grid;gap:7px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)} .g6{grid-template-columns:repeat(6,1fr)}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;align-items:center;margin-bottom:10px}
+  .headline{font-size:15px;font-weight:700;line-height:1.1;color:#fff;letter-spacing:-.03em}
+  .headline em{font-style:normal;background:linear-gradient(100deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stage{position:relative;min-height:150px;border:1px dashed rgba(124,92,255,.35);border-radius:10px;overflow:hidden;
+         background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(124,92,255,.12) 17px 18px),
+                    repeating-linear-gradient(90deg,transparent 0 17px,rgba(124,92,255,.12) 17px 18px)}
+  .float{position:absolute;border:1px solid rgba(255,255,255,.25);background:rgba(18,20,46,.9);border-radius:8px;padding:6px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+  .f1{width:52%;height:78px;left:24%;top:24%;transform:rotate(-5deg);color:#fff}
+  .f2{width:30%;height:50px;left:4%;top:8%;transform:rotate(-12deg)}
+  .f3{width:32%;height:54px;right:4%;bottom:8%;transform:rotate(9deg)}
+  .card{border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:9px;overflow:hidden}
+  .card .pic{height:56px;background:linear-gradient(140deg,rgba(124,92,255,.35),rgba(0,229,196,.18));border-bottom:1px dashed var(--line)}
+  .card .txt{padding:6px;font-size:9px}
+  .price{color:var(--cyan);font-weight:700}
+  .filters{width:31%;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .price-in{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .price-in span{border:1px solid var(--line);border-radius:5px;padding:5px;color:var(--muted)}
+  .pager{display:flex;justify-content:center;gap:5px;margin-top:9px}
+  .pager b{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-weight:400;color:var(--muted)}
+  .pager b.on{border:none;background:var(--violet);color:#fff}
+  .tabs{display:flex;gap:6px;margin-top:8px}
+  .summary{border:1px solid rgba(0,229,196,.3);border-radius:10px;padding:9px;background:rgba(0,229,196,.06)}
+  .summary div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+  .summary div:last-child{border:0;color:#fff;font-weight:700}
+  .steps{display:flex;gap:5px;margin-top:8px}
+  .steps span{flex:1;text-align:center;border:1px solid var(--line);border-radius:6px;padding:4px;color:var(--muted)}
+  .steps span:first-child{border-color:var(--cyan);color:var(--cyan)}
+  .phone{width:250px;margin:0 auto;border:8px solid #1e293b;border-radius:22px;background:var(--bg);padding:10px;min-height:300px}
+  .big404{font-size:52px;font-weight:800;line-height:.9;letter-spacing:-.06em;text-align:center;
+          background:linear-gradient(100deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .search{border:1px solid var(--line);border-radius:8px;padding:7px;color:var(--muted);display:flex;justify-content:space-between}
+  .footer{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;display:flex;justify-content:space-between;color:var(--muted);font-size:9px}
+  .legend{margin:0 0 22px;padding:10px 14px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#64748b;font-size:11px}
+  .legend b{color:#312e81}
+  @media(max-width:760px){.screens{grid-template-columns:1fr}.grid.g6,.grid.g4{grid-template-columns:repeat(3,1fr)}}
+  @media print{body{padding:0;max-width:none}h1{font-size:20px}.screens{grid-template-columns:1fr 1fr}.wf{min-height:300px}}
+</style>
+</head>
+<body>
+
+<h1>ShopEase — maquettes des écrans principaux</h1>
+<span class="badge">Wireframes · décembre 2026</span>
+<p class="intro">Ces maquettes reprennent la structure <em>réellement livrée</em> : fond sombre, surfaces vitrées, accents violet/cyan, hero flottant avec grille isométrique, panneau de filtres à gauche, cartes produit, panier latéral et parcours de commande. Elles remplacent les schémas ASCII des versions précédentes du cahier de charges.</p>
+
+<div class="legend"><b>Légende :</b> les blocs en pointillé représentent une zone de contenu ou une image ; les blocs pleins sont des éléments d'interface ; le dégradé violet → cyan indique un appel à l'action.</div>
+
+<div class="screens">
+
+  <!-- HOME -->
+  <figure>
+    <figcaption>Accueil — index.php <span>desktop</span></figcaption>
+    <div class="wf">
+      <div class="nav"><span class="logo">ShopEase</span><span class="links"><span>Accueil</span><span>Boutique</span><span>Catégories</span><span>À propos</span><span>Contact</span></span><span class="icons"><i>⌕</i><i>♙</i><i>♥</i><i>▣</i></span></div>
+      <div class="hero">
+        <div class="col">
+          <span class="b violet" style="align-self:flex-start">Nouvelle collection · Livraison offerte</span>
+          <div class="headline">Le shopping,<br><em>en apesanteur.</em></div>
+          <span class="b">Des objets choisis pour leur design et leur utilité…</span>
+          <div class="row"><span class="b cta">Découvrir la boutique →</span><span class="b solid">Notre histoire</span></div>
+          <div class="row"><span class="b">18 000+ clients</span><span class="b">4,9/5</span><span class="b">24 h</span></div>
+        </div>
+        <div class="stage"><span class="float f1">Carte produit + prix</span><span class="float f2">Produit</span><span class="float f3">Produit</span></div>
+      </div>
+      <div class="b" style="text-align:center;margin-bottom:7px">Design ✦ Qualité ✦ Rapidité ✦ Simplicité</div>
+      <div class="b solid" style="margin-bottom:6px">Choisissez votre univers</div>
+      <div class="grid g6"><span class="b">Tech</span><span class="b">Mode</span><span class="b">Accessoires</span><span class="b">Maison</span><span class="b">Beauté</span><span class="b">Sport</span></div>
+      <div class="b solid" style="margin:7px 0 6px">Les essentiels du moment — 4 cartes produit</div>
+      <div class="grid g4"><span class="card"><div class="pic"></div><div class="txt">Produit<br><span class="price">17 536 DZD</span></div></span><span class="card"><div class="pic"></div><div class="txt">Produit<br><span class="price">25 636 DZD</span></div></span><span class="card"><div class="pic"></div><div class="txt">Produit<br><span class="price">4 036 DZD</span></div></span><span class="card"><div class="pic"></div><div class="txt">Produit<br><span class="price">2 552 DZD</span></div></span></div>
+      <div class="footer"><span>Explorer · Catégories · Favoris</span><span>Newsletter · Paiement sécurisé · Retour 14 j</span></div>
+    </div>
+  </figure>
+
+  <!-- SHOP -->
+  <figure>
+    <figcaption>Boutique — shop.php <span>desktop</span></figcaption>
+    <div class="wf">
+      <div class="nav"><span class="logo">ShopEase</span><span class="links"><span>Accueil</span><span>Boutique</span><span>Catégories</span><span>À propos</span><span>Contact</span></span><span class="icons"><i>⌕</i><i>♙</i><i>♥</i><i>▣</i></span></div>
+      <div class="row" style="align-items:stretch;gap:9px">
+        <div class="filters col">
+          <span class="b solid">Filtres</span>
+          <span class="b">⌕ Rechercher un produit</span>
+          <span class="b solid">Catégories</span>
+          <span class="b">◉ Toutes</span><span class="b">○ Tech</span><span class="b">○ Mode</span><span class="b">○ …</span>
+          <span class="b solid">Prix (DZD)</span>
+          <div class="price-in"><span>Min</span><span>Max</span></div>
+          <span class="b">☐ En promotion</span>
+          <span class="b cta" style="text-align:center">Appliquer les filtres</span>
+        </div>
+        <div class="grow col">
+          <span class="b solid">Toute la boutique · 18 produits trouvés</span>
+          <div class="row"><span class="b grow">Filtres actifs</span><span class="b">Trier : Nouveautés ▾</span></div>
+          <div class="grid g3">
+            <span class="card"><div class="pic"></div><div class="txt">Produit · badge<br><span class="price">Prix DZD</span> ★ 4,9</div></span>
+            <span class="card"><div class="pic"></div><div class="txt">Produit · badge<br><span class="price">Prix DZD</span> ★ 4,8</div></span>
+            <span class="card"><div class="pic"></div><div class="txt">Produit<br><span class="price">Prix DZD</span> ★ 4,7</div></span>
+            <span class="card"><div class="pic"></div><div class="txt">Produit<br><span class="price">Prix DZD</span> ★ 4,9</div></span>
+            <span class="card"><div class="pic"></div><div class="txt">Produit<br><span class="price">Prix DZD</span> ★ 4,6</div></span>
+            <span class="card"><div class="pic"></div><div class="txt">Produit<br><span class="price">Prix DZD</span> ★ 4,8</div></span>
+          </div>
+          <div class="pager"><b>‹</b><b class="on">1</b><b>2</b><b>›</b></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <!-- PRODUCT -->
+  <figure>
+    <figcaption>Fiche produit — product.php <span>desktop</span></figcaption>
+    <div class="wf">
+      <div class="nav"><span class="logo">ShopEase</span><span class="links"><span>Accueil</span><span>Boutique</span><span>Tech</span><span>Produit</span></span><span class="icons"><i>⌕</i><i>♙</i><i>♥</i><i>▣</i></span></div>
+      <div class="grid g2" style="align-items:start">
+        <div class="col"><div class="b" style="min-height:140px;text-align:center">Image principale du produit</div><div class="grid g3"><span class="b">Vignette 1</span><span class="b">Vignette 2</span><span class="b">Vignette 3</span></div></div>
+        <div class="col">
+          <span class="b violet" style="align-self:flex-start">Catégorie · badge</span>
+          <div class="headline" style="font-size:14px">Nom du produit</div>
+          <span class="b cyan" style="align-self:flex-start">★★★★★ 4,9/5 · avis vérifiés</span>
+          <div class="row"><span class="b cta">17 536 DZD</span><span class="b">21 586 DZD barré</span></div>
+          <span class="b" style="align-self:flex-start">● En stock — expédié sous 24 h</span>
+          <div class="row"><span class="b solid">− 1 +</span><span class="b cta grow" style="text-align:center">Ajouter au panier</span></div>
+          <div class="row"><span class="b">♥ Favori</span><span class="b">Partager</span></div>
+          <div class="grid g3"><span class="b">Livraison offerte</span><span class="b">Retour 14 j</span><span class="b">Paiement sécurisé</span></div>
+          <div class="row"><span class="b solid grow">Description</span><span class="b grow">Caractéristiques</span><span class="b grow">Avis</span></div>
+        </div>
+      </div>
+      <div class="b solid" style="margin-top:8px">Produits associés — 4 cartes</div>
+    </div>
+  </figure>
+
+  <!-- CART / CHECKOUT -->
+  <figure>
+    <figcaption>Panier &amp; commande — cart.php / checkout.php <span>desktop</span></figcaption>
+    <div class="wf">
+      <div class="nav"><span class="logo">ShopEase</span><span class="links"><span>Accueil</span><span>Boutique</span><span>Panier</span></span><span class="icons"><i>⌕</i><i>♙</i><i>♥</i><i>▣</i></span></div>
+      <div class="row" style="align-items:stretch;gap:9px">
+        <div class="grow col">
+          <span class="b solid">Mon panier — 2 articles</span>
+          <div class="row"><span class="b" style="width:42px">Image</span><span class="b grow">Nom · prix unitaire</span><span class="b">− 2 +</span><span class="b">✕</span></div>
+          <div class="row"><span class="b" style="width:42px">Image</span><span class="b grow">Nom · prix unitaire</span><span class="b">− 1 +</span><span class="b">✕</span></div>
+          <div class="row"><span class="b grow">Code promo SHOPEASE10</span><span class="b cta">Appliquer</span></div>
+          <div class="steps"><span>1 Panier</span><span>2 Coordonnées</span><span>3 Livraison</span><span>4 Paiement</span></div>
+        </div>
+        <div class="summary" style="width:38%">
+          <div><span>Sous-total</span><span>… DZD</span></div>
+          <div><span>Remise −10 %</span><span>− … DZD</span></div>
+          <div><span>Livraison</span><span>Offerte / 392 DZD</span></div>
+          <div><span>TOTAL</span><span>… DZD</span></div>
+          <span class="b cta" style="text-align:center;margin-top:8px">Passer commande →</span>
+        </div>
+      </div>
+      <div class="b" style="margin-top:8px">Checkout : coordonnées · adresse · paiement · [Confirmer] → confirmation</div>
+    </div>
+  </figure>
+
+  <!-- ACCOUNT / WISHLIST -->
+  <figure>
+    <figcaption>Compte &amp; favoris — account.php / wishlist.php <span>desktop</span></figcaption>
+    <div class="wf">
+      <div class="nav"><span class="logo">ShopEase</span><span class="links"><span>Accueil</span><span>Boutique</span><span>Favoris</span><span>Mon compte</span></span><span class="icons"><i>⌕</i><i>♙</i><i>♥</i><i>▣</i></span></div>
+      <div class="row"><span class="b violet" style="width:46px;text-align:center">SM</span><div class="col grow"><span class="b solid">Bonjour, Sarah</span><span class="b">sarah@email.com · membre depuis 12/2026</span></div><span class="b">Déconnexion</span></div>
+      <div class="grid g3" style="margin-top:8px"><span class="b">2 commandes</span><span class="b">31 565 DZD dépensés</span><span class="b">3 favoris</span></div>
+      <div class="b solid" style="margin:8px 0 6px">Mes commandes — numéro · date · statut · total</div>
+      <div class="b" style="margin-bottom:6px">Mes favoris — grille de cartes produit · [Tout retirer]</div>
+      <div class="grid g3"><span class="card"><div class="pic"></div><div class="txt">Produit favori</div></span><span class="card"><div class="pic"></div><div class="txt">Produit favori</div></span><span class="card"><div class="pic"></div><div class="txt">Produit favori</div></span></div>
+    </div>
+  </figure>
+
+  <!-- MOBILE -->
+  <figure>
+    <figcaption>Mobile-first — accueil <span>390 px</span></figcaption>
+    <div class="wf" style="display:grid;place-items:center">
+      <div class="phone">
+        <div class="row" style="margin-bottom:8px"><span class="logo" style="font-size:9px">ShopEase</span><span class="icons" style="margin-left:auto"><i>⌕</i><i>♙</i><i>▣</i><i>☰</i></span></div>
+        <div class="stage" style="min-height:110px"><span class="float f1" style="font-size:8px">Carte produit</span><span class="float f2" style="font-size:8px">Produit</span><span class="float f3" style="font-size:8px">Produit</span></div>
+        <div class="headline" style="font-size:13px;margin:9px 0">Le shopping,<br><em>en apesanteur.</em></div>
+        <div class="b">Des objets choisis pour leur design…</div>
+        <div class="row" style="margin:7px 0"><span class="b cta grow" style="text-align:center">Découvrir</span><span class="b">Histoire</span></div>
+        <div class="grid g3"><span class="b" style="font-size:8px">Tech</span><span class="b" style="font-size:8px">Mode</span><span class="b" style="font-size:8px">Maison</span></div>
+        <div class="b" style="margin-top:7px">Grille de produits en 2 colonnes</div>
+      </div>
+    </div>
+  </figure>
+
+  <!-- 404 -->
+  <figure>
+    <figcaption>Page introuvable — 404.php <span>desktop</span></figcaption>
+    <div class="wf" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px">
+      <div class="big404">404</div>
+      <span class="b violet">Page introuvable</span>
+      <div class="headline" style="font-size:15px">Cette page s'est <em>envolée.</em></div>
+      <div class="b" style="max-width:70%">Le lien est peut-être ancien… la recherche vous ramènera en un clin d'œil.</div>
+      <div class="search" style="width:75%"><span>Rechercher un produit…</span><span class="b cta">Rechercher →</span></div>
+      <div class="row" style="flex-wrap:wrap;justify-content:center;max-width:85%"><span class="b">⌂ Accueil</span><span class="b">▤ Boutique</span><span class="b">♥ Favoris</span><span class="b">✉ Contact</span><span class="b">✧ À propos</span><span class="b">▦ Tech</span></div>
+      <div class="b solid">Peut-être cherchiez-vous… — 3 produits</div>
+    </div>
+  </figure>
+
+</div>
+
+<div class="footer" style="color:#64748b;border-color:#cbd5e1;margin-top:30px">
+  <span>ShopEase · cahier de charges — maquettes structurelles</span>
+  <span>Fichier autonome : aucun serveur ni connexion requise</span>
+</div>
+
+</body>
+</html>

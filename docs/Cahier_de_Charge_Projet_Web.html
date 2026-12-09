@@ -303,127 +303,35 @@
 <p><strong>Éléments visuels :</strong> coins arrondis 22 px pour les cartes vitrées et 13 px pour les petits éléments ; ombres profondes et liseré interne clair ; flou <code>backdrop-filter: blur(20px)</code> ; dégradés violet → cyan ; icônes SVG en ligne ; visuels produits chargés depuis des URL distantes optimisées (<code>auto=format&amp;fit=crop&amp;w=…&amp;q=80</code>) ; animations GSAP/ScrollTrigger et respect de <code>prefers-reduced-motion</code>.</p>
 
 <h3 class="page-break">6.2 Maquettes graphiques des pages principales</h3>
-<p class="wf-note">Maquettes structurelles (wireframes) réalisées pour ce cahier : elles montrent l'organisation des blocs et la hiérarchie visuelle, pas le rendu final.</p>
-<div class="legend">
-  <span><i></i> Bloc de contenu</span><span><i class="dash"></i> Zone / image</span><span><i class="solid"></i> Navigation ou pied de page</span><span><i style="background:#ede9fe;border-color:#7c5cff"></i> Appel à l'action</span>
-</div>
-
-<figure class="wireframe">
-  <figcaption>Accueil — index.php</figcaption>
-  <div class="wf-nav">
-    <span class="box brand">ShopEase</span>
-    <span class="links"><span>Accueil</span><span>Boutique</span><span>Catégories</span><span>À propos</span><span>Contact</span></span>
-    <span class="icons"><span>⌕</span><span>♙</span><span>▣</span></span>
-  </div>
-  <div class="wf-hero">
-    <div class="copy">
-      <span class="box">Nouvelle collection · Livraison offerte</span>
-      <div class="line l"></div><div class="line m" style="background:linear-gradient(90deg,#7c5cff,#00e5c4)"></div>
-      <div class="line l"></div><div class="line m"></div><div class="line s"></div>
-      <div class="row"><span class="btn">Découvrir la boutique →</span><span class="box">Notre histoire</span></div>
-      <div class="row"><span class="box">18 000+ clients</span><span class="box">4,9/5</span><span class="box">Livraison 24 h</span></div>
-    </div>
-    <div class="stage">
-      <div class="floating f1">Produit mis en avant + prix</div>
-      <div class="floating f2">Produit</div>
-      <div class="floating f3">Produit</div>
-    </div>
-  </div>
-  <div class="box" style="margin-bottom:5px">Bandeau défilant : Design ✦ Qualité ✦ Rapidité ✦ Simplicité</div>
-  <div class="box" style="margin-bottom:5px">Choisissez votre univers</div>
-  <div class="grid g6">
-    <span class="box">Tech</span><span class="box">Mode</span><span class="box">Accessoires</span>
-    <span class="box">Maison</span><span class="box">Beauté</span><span class="box">Sport</span>
-  </div>
-  <div class="box" style="margin-bottom:5px">Les essentiels du moment · Nouveautés (grilles de 4 cartes produit) · Avis · Newsletter</div>
-  <div class="wf-footer"><span class="box">Explorer</span><span class="box">Catégories</span><span class="box">Restons en contact</span><span class="box">Paiement sécurisé · Retour 14 j</span></div>
-</figure>
-
-<figure class="wireframe">
-  <figcaption>Boutique — shop.php</figcaption>
-  <div class="wf-nav">
-    <span class="box brand">ShopEase</span>
-    <span class="links"><span>Accueil</span><span>Boutique</span><span>Catégories</span><span>À propos</span><span>Contact</span></span>
-    <span class="icons"><span>⌕</span><span>♙</span><span>▣</span></span>
-  </div>
-  <div class="wf-tools"><span>⌕ Rechercher un produit</span><span>Catégorie ▾</span><span>Prix ▾</span><span>Promotions</span><span>Trier : popularité ▾</span></div>
-  <div class="grid g3">
-    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix · -19 %</span><br>★ 4,9 · + panier</div></div>
-    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix · Nouveau</span><br>★ 4,8 · + panier</div></div>
-    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix</span><br>★ 4,7 · + panier</div></div>
-    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix</span><br>★ 4,9 · + panier</div></div>
-    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix</span><br>★ 4,6 · + panier</div></div>
-    <div class="prod"><div class="pic"></div><div class="txt">Nom du produit<br><span class="price">Prix</span><br>★ 4,8 · + panier</div></div>
-  </div>
-  <div class="box">‹ &nbsp; 1 &nbsp; 2 &nbsp; 3 &nbsp; › — 9 produits par page</div>
-</figure>
-
-<figure class="wireframe">
-  <figcaption>Fiche produit — product.php</figcaption>
-  <div class="wf-nav">
-    <span class="box brand">ShopEase</span>
-    <span class="links"><span>Accueil</span><span>Boutique</span><span>Catégories</span><span>À propos</span><span>Contact</span></span>
-    <span class="icons"><span>⌕</span><span>♙</span><span>▣</span></span>
-  </div>
-  <div class="grid" style="grid-template-columns:1fr 1fr">
-    <div>
-      <div class="box dashed" style="min-height:130px">Image principale du produit</div>
-      <div class="grid g3" style="margin-top:5px"><span class="box dashed">Vignette 1</span><span class="box dashed">Vignette 2</span><span class="box dashed">Vignette 3</span></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:5px">
-      <span class="box">Catégorie · badge promotion</span>
-      <div class="line l" style="height:12px;background:#94a3b8"></div>
-      <span class="box">★★★★★ 4,9/5 · 128 avis</span>
-      <div class="row"><span class="box accent" style="font-size:11px">17 536 DZD</span><span class="box">21 586 DZD barré</span></div>
-      <div class="line l"></div><div class="line m"></div><div class="line m"></div>
-      <div class="row"><span class="btn">Ajouter au panier →</span><span class="box">♥ Favori</span></div>
-      <div class="row"><span class="box">Livraison 24 h</span><span class="box">Retour 14 jours</span></div>
-    </div>
-  </div>
-  <div class="grid g2" style="margin-top:6px"><span class="box">Avis clients</span><span class="box">Caractéristiques</span></div>
-  <div class="box">Produits associés — grille de 4 cartes</div>
-</figure>
-
-<figure class="wireframe">
-  <figcaption>Panier (cart.php) et commande (checkout.php)</figcaption>
-  <div class="wf-nav">
-    <span class="box brand">ShopEase</span>
-    <span class="links"><span>Accueil</span><span>Boutique</span><span>Catégories</span><span>À propos</span><span>Contact</span></span>
-    <span class="icons"><span>⌕</span><span>♙</span><span>▣</span></span>
-  </div>
-  <div class="grid" style="grid-template-columns:1.6fr 1fr">
-    <div>
-      <div class="box" style="margin-bottom:5px">Votre panier — 3 articles</div>
-      <div class="row"><span class="box dashed">Image</span><span class="box">Nom du produit · prix unitaire</span><span class="box">− 2 +</span><span class="box">Supprimer</span></div>
-      <div class="row"><span class="box dashed">Image</span><span class="box">Nom du produit · prix unitaire</span><span class="box">− 1 +</span><span class="box">Supprimer</span></div>
-      <div class="row"><span class="box">Code promo SHOPEASE10</span><span class="btn">Appliquer</span></div>
-      <div class="box" style="margin-top:5px;background:rgba(0,229,196,.10);border-color:rgba(0,229,196,.35)">Étapes : 1 Panier → 2 Coordonnées → 3 Paiement → 4 Confirmation</div>
-    </div>
-    <div class="wf-summary">
-      <div><span>Sous-total</span><span>… DZD</span></div>
-      <div><span>Livraison</span><span>Offerte / 392 DZD</span></div>
-      <div><span>Remise -10 %</span><span>− … DZD</span></div>
-      <div><span>TOTAL</span><span>… DZD</span></div>
-      <div style="margin-top:6px"><span class="btn" style="width:100%">Passer commande →</span></div>
-    </div>
-  </div>
-  <div class="box" style="margin-top:5px">Checkout : coordonnées · adresse de livraison · moyen de paiement · [Confirmer la commande] → order-confirmation.php</div>
-</figure>
+<p>Les maquettes ont été <strong>refaites pour refléter l'interface réellement livrée</strong> : fond sombre, surfaces vitrées, accents violet/cyan, hero flottant avec grille isométrique, filtres à gauche, cartes produit, panier latéral et parcours de commande en quatre étapes. Elles remplacent les schémas ASCII des versions précédentes.</p>
+<p>Fichier autonome, consultable sans serveur : <code>docs/wireframes.html</code>.</p>
+<p><img src="wireframes-preview.png" alt="Maquettes visuelles des écrans principaux de ShopEase" style="width:100%;border:1px solid #cbd5e1;border-radius:8px"></p>
+<table>
+  <tr><th>Écran</th><th>Fichier</th><th>Structure représentée</th></tr>
+  <tr><td>Accueil</td><td><code>index.php</code></td><td>Navbar vitrée, hero en deux colonnes avec cartes flottantes, bandeau, six catégories, grilles de produits</td></tr>
+  <tr><td>Boutique</td><td><code>shop.php</code></td><td>Filtres à gauche (recherche, catégories, prix DZD, promos), tri, grille de 9 produits, pagination</td></tr>
+  <tr><td>Fiche produit</td><td><code>product.php</code></td><td>Fil d'Ariane, galerie + vignettes, prix DZD, stock, quantité, ajout panier/favoris, onglets, produits associés</td></tr>
+  <tr><td>Panier &amp; commande</td><td><code>cart.php</code>, <code>checkout.php</code></td><td>Lignes, code promo, récapitulatif latéral, étapes coordonnées → livraison → paiement → confirmation</td></tr>
+  <tr><td>Compte &amp; favoris</td><td><code>account.php</code>, <code>wishlist.php</code></td><td>Profil, statistiques, historique, grille des favoris</td></tr>
+  <tr><td>Mobile-first</td><td>toutes les pages</td><td>Largeur 390 px : hero empilé, cartes en deux colonnes, menu compact</td></tr>
+  <tr><td>Erreur</td><td><code>404.php</code></td><td>Grand « 404 », recherche produit, liens internes, suggestions</td></tr>
+</table>
+<p class="wf-note">Légende : les blocs en pointillé matérialisent une zone de contenu ou une image ; les blocs pleins sont des éléments d'interface ; le dégradé violet → cyan indique un appel à l'action.</p>
 
 <h3>6.3 Sitemap (plan du site)</h3>
 <ul class="sitemap">
   <li>ShopEase — index.php (Accueil)
     <ul>
-      <li>shop.php — Boutique / Catalogue <span>recherche, filtres, tri, pagination</span></li>
+      <li>shop.php — Boutique <span>recherche, filtres, tri, pagination</span></li>
       <li>Catégories <span>tech · mode · accessoires · maison · beaute · sport</span></li>
       <li>shop.php?sale=1 — Promotions</li>
-      <li>product.php?id=… — Fiche produit <span>avis + produits associés</span></li>
-      <li>cart.php — Panier <span>code promo, quantités</span></li>
+      <li>product.php?slug=… — Fiche produit <span>avis + produits associés</span></li>
+      <li>cart.php — Panier <span>quantités, code promo SHOPEASE10</span></li>
       <li>checkout.php — Commande → order-confirmation.php — Confirmation</li>
-      <li>Compte client <span>login.php · register.php · account.php · logout.php</span></li>
-      <li>contact.php — Contact</li>
-      <li>about.php — À propos / FAQ</li>
-      <li>Services AJAX (JSON) <span>add-to-cart.php · update-cart.php · wishlist.php · newsletter.php</span></li>
+      <li>Compte client <span>login.php · register.php · account.php · wishlist.php · logout.php</span></li>
+      <li>Pages informatives <span>about.php · contact.php · terms.php · privacy.php · 404.php</span></li>
+      <li>Services AJAX <span>add-to-cart.php · update-cart.php · wishlist-toggle.php · newsletter.php</span></li>
+      <li>Technique <span>sitemap.php · robots.txt · router.php · .htaccess · wasmer.toml · app.yaml</span></li>
     </ul>
   </li>
 </ul>
@@ -462,7 +370,7 @@
 
 <footer class="doc">
   <strong>Annexes :</strong> <code>docs/benchmarking/thum-jumia.png</code>, <code>cdiscount.png</code> et <code>zara.png</code> (captures du 08/12/2026) ·
-  <code>docs/codebase-map.html</code> (carte du code) · <code>README.md</code> (installation et déploiement).
+  <code>docs/wireframes.html</code> (maquettes) · <code>docs/codebase-map.html</code> (carte du code) · <code>docs/SECURITY.md</code> et <code>docs/SEO.md</code> (audits) · <code>sitemap.php</code> · <code>README.md</code> (installation et déploiement).
   <br>ShopEase — Cahier de charges — Soutenance : 08/12/2026.
 </footer>
 

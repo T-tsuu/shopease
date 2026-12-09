@@ -54,12 +54,15 @@ Le déploiement en production est opérationnel à l'adresse <https://shopease.w
 ### Fonctionnalités livrées
 
 - Accueil : hero animé, catégories, sélection « essentiels », nouveautés, statistiques de confiance.
-- Boutique : recherche, filtres (catégorie, prix, promotions), tri, pagination (9 produits par page).
+- Boutique : recherche, filtres (catégorie, prix en DZD, promotions), tri, pagination (9 produits par page).
 - Fiche produit : galerie d'images, avis, caractéristiques, produits associés, ajout au panier et aux favoris.
-- Panier : ajout/suppression/quantités en AJAX, code promo, récapitulatif.
+- Panier : ajout/suppression/quantités en AJAX, code promo `SHOPEASE10`, récapitulatif, livraison offerte dès 6 737 DZD.
 - Commande : formulaire validé, transaction SQL, page de confirmation.
-- Espace client : inscription, connexion, compte, historique, favoris ; déconnexion.
-- Contact, newsletter, À propos.
+- Espace client : inscription avec consentements, connexion, compte, historique, page Favoris dédiée ; déconnexion sécurisée.
+- Pages légales : conditions générales (`terms.php`) et politique de confidentialité (`privacy.php`) conformes à la Loi 18-07 modifiée par la Loi 25-11.
+- Contact, newsletter, À propos, page 404 personnalisée.
+- Référencement : sitemap XML dynamique (`sitemap.php`), canonical, métadonnées uniques, JSON-LD et Open Graph.
+- Sécurité : limitation de débit, rotation de session, en-têtes HTTP, CSRF et assainissement des sorties.
 
 ---
 
@@ -166,106 +169,63 @@ Trois sites e-commerce existants ont été analysés le **08/12/2026**. Pour cha
 
 ### 6.2 Maquettes des pages principales (wireframes)
 
-**Accueil (`index.php`)**
+Les maquettes ont été **refaites pour refléter l'interface réellement livrée** : fond sombre, surfaces vitrées, accents violet/cyan, hero flottant avec grille isométrique, panneau de filtres à gauche, cartes produit, panier latéral et parcours de commande en quatre étapes. Elles remplacent les anciens schémas ASCII, trop denses et peu représentatifs du rendu final.
 
-```
-┌────────────────────────────────────────────────────────┐
-│ Navbar : logo | Accueil Boutique Catégories À propos   │
-│           Contact | 🔍  👤  🛒                          │
-├────────────────────────────────────────────────────────┤
-│ HERO  "Le shopping, en apesanteur."                    │
-│  [Découvrir la boutique]  [Notre histoire]            │
-│  18 000+ clients | 4,9/5 | livraison 24 h              │
-│              cartes produits flottantes ✦             │
-├────────────────────────────────────────────────────────┤
-│ Bandeau défilant : Design ✦ Qualité ✦ Rapidité        │
-├────────────────────────────────────────────────────────┤
-│ 6 CARTES CATÉGORIES (Tech, Mode, Accessoires, …)      │
-├────────────────────────────────────────────────────────┤
-│ Les essentiels du moment  → 4 cartes produit          │
-├────────────────────────────────────────────────────────┤
-│ Nouveautés / Promotions / Avis / Newsletter / Footer  │
-└────────────────────────────────────────────────────────┘
-```
+Elles sont regroupées dans un fichier autonome, consultable sans serveur : [`docs/wireframes.html`](wireframes.html).
 
-**Boutique (`shop.php`)**
+| Écran | Fichier | Structure représentée |
+|---|---|---|
+| Accueil | `index.php` | Navbar vitrée, hero en deux colonnes avec cartes flottantes, bandeau défilant, six catégories, grilles de produits, pied de page |
+| Boutique | `shop.php` | Filtres à gauche (recherche, catégories, prix DZD, promotions), barre de tri, grille de 9 produits, pagination |
+| Fiche produit | `product.php` | Fil d'Ariane, galerie + vignettes, prix DZD, stock, quantité, ajout panier/favoris, onglets, produits associés |
+| Panier & commande | `cart.php`, `checkout.php` | Lignes de panier, code promo, récapitulatif latéral, étapes coordonnées → livraison → paiement → confirmation |
+| Compte & favoris | `account.php`, `wishlist.php` | Profil, statistiques, historique de commandes, grille des favoris |
+| Mobile-first | toutes les pages | Largeur 390 px : hero empilé, cartes en deux colonnes, menu compact |
+| Erreur | `404.php` | Grand « 404 », recherche produit, liens internes, suggestions |
 
-```
-┌────────────────────────────────────────────────────────┐
-│ Barre de recherche + filtres : catégorie | prix | promos│
-│ Tri : popularité / prix / nouveautés                   │
-├──────────────┬──────────────┬──────────────┤
-│  Produit 1   │  Produit 2   │  Produit 3   │
-│  image, nom, prix, badge, avis, + panier   │
-├──────────────┼──────────────┼──────────────┤
-│  Produit 4   │  Produit 5   │  Produit 6   │
-└──────────────┴──────────────┴──────────────┘
-│  Pagination  ‹ 1  2  3 ›                              │
-```
-
-**Fiche produit (`product.php`)**
-
-```
-┌──────────────────────────┬─────────────────────────────┐
-│ Galerie (image + vignettes)│ Catégorie / badge           │
-│                          │ Nom du produit + note ★      │
-│                          │ Prix + prix barré            │
-│                          │ Description / caractéristiques│
-│                          │ [Ajouter au panier] [♥ Favori]│
-│                          │ Livraison 24 h · Retour 14 j │
-├──────────────────────────┴─────────────────────────────┤
-│ Avis clients | Produits associés                       │
-└────────────────────────────────────────────────────────┘
-```
-
-**Panier (`cart.php`) et commande (`checkout.php`)**
-
-```
-┌────────────────────────────────────────────────────────┐
-│ PANIER : lignes (image, nom, quantité +/-, suppression) │
-│ Code promo SHOPEASE10  ──  Récapitulatif               │
-│ Sous-total | Livraison | Remise | TOTAL                │
-│ [Passer commande]                                      │
-├────────────────────────────────────────────────────────┤
-│ CHECKOUT : coordonnées | livraison | paiement           │
-│ [Confirmer la commande] → order-confirmation.php       │
-└────────────────────────────────────────────────────────┘
-```
+> Légende des maquettes : les blocs en pointillé matérialisent une zone de contenu ou une image ; les blocs pleins sont des éléments d'interface ; le dégradé violet → cyan indique un appel à l'action.
 
 ### 6.3 Sitemap (plan du site)
 
 ```
-ShopEase (index.php)  ── Accueil
+ShopEase (index.php) — Accueil
 │
-├── shop.php ── Boutique / Catalogue
-│   ├── shop.php?category=tech ── Tech
-│   ├── shop.php?category=mode ── Mode
-│   ├── shop.php?category=accessoires ── Accessoires
-│   ├── shop.php?category=maison ── Maison
-│   ├── shop.php?category=beaute ── Beauté
-│   ├── shop.php?category=sport ── Sport
-│   ├── shop.php?sale=1 ── Promotions
-│   └── product.php?id=… ── Fiche produit
-│       └── avis + produits associés
+├── shop.php — Boutique / Catalogue
+│   ├── shop.php?category=tech|mode|accessoires|maison|beaute|sport
+│   ├── shop.php?sale=1 — Promotions
+│   └── product.php?slug=… — Fiche produit (avis + produits associés)
 │
-├── cart.php ── Panier
-│   └── checkout.php ── Commande
-│       └── order-confirmation.php ── Confirmation
+├── Panier et commande
+│   ├── cart.php — Panier (quantités, code promo SHOPEASE10)
+│   ├── checkout.php — Commande (transaction SQL)
+│   └── order-confirmation.php — Confirmation
 │
-├── Compte client
-│   ├── login.php ── Connexion
-│   ├── register.php ── Inscription
-│   ├── account.php ── Mon compte (commandes + favoris)
-│   └── logout.php ── Déconnexion
+├── Espace client
+│   ├── login.php — Connexion
+│   ├── register.php — Inscription (consentements Loi 18-07 / 25-11)
+│   ├── account.php — Mon compte (commandes + statistiques)
+│   ├── wishlist.php — Mes favoris
+│   └── logout.php — Déconnexion (POST + CSRF)
 │
-├── contact.php ── Contact
-├── about.php ── À propos / FAQ
+├── Pages informatives
+│   ├── about.php — À propos / équipe / valeurs
+│   ├── contact.php — Contact + FAQ
+│   ├── terms.php — Conditions générales
+│   ├── privacy.php — Politique de confidentialité
+│   └── 404.php — Page introuvable
 │
-└── Services AJAX (JSON)
-    ├── add-to-cart.php ── Ajout au panier
-    ├── update-cart.php ── Quantités / suppression
-    ├── wishlist.php ── Favoris
-    └── newsletter.php ── Inscription newsletter
+├── Services AJAX (JSON)
+│   ├── add-to-cart.php — Ajout au panier
+│   ├── update-cart.php — Quantités / suppression
+│   ├── wishlist-toggle.php — Favoris (ajout/retrait/vidage)
+│   └── newsletter.php — Inscription newsletter
+│
+└── Fichiers techniques
+    ├── sitemap.php — Sitemap XML généré depuis la base
+    ├── robots.txt — directives d'indexation
+    ├── router.php + .htaccess — 404 et protection des fichiers sensibles
+    ├── wasmer.toml + app.yaml — déploiement Wasmer Edge
+    └── docs/codebase-map.html — carte interactive du code
 ```
 
 ---
@@ -314,5 +274,9 @@ Seules les technologies réellement employées dans le projet sont listées ci-d
 - `docs/benchmarking/thum-jumia.png` — capture Jumia.ma, 08/12/2026.
 - `docs/benchmarking/cdiscount.png` — capture Cdiscount.com, 08/12/2026.
 - `docs/benchmarking/zara.png` — capture Zara.com/fr, 08/12/2026.
+- `docs/wireframes.html` — maquettes visuelles des sept écrans principaux.
 - `docs/codebase-map.html` — carte interactive du code et du modèle de données.
+- `docs/SECURITY.md` — audit de sécurité et correctifs.
+- `docs/SEO.md` — audit SEO et correctifs.
+- `sitemap.php` / `robots.txt` — référencement.
 - `README.md` — instructions d'installation, de développement et de déploiement.
