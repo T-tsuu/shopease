@@ -37,18 +37,18 @@ include __DIR__ . '/includes/header.php';
 
             <?php if (!empty($heroPicks[0])): ?>
             <div class="hero-card hero-card--main">
-                <img src="<?= e(product_img($heroPicks[0]['image'], 640)) ?>" alt="">
+                <img src="<?= e(product_img($heroPicks[0]['image'], 640)) ?>" width="268" height="318" fetchpriority="high" alt="<?= e($heroPicks[0]['name']) ?>">
                 <div class="hero-card__label"><strong><?= e($heroPicks[0]['name']) ?></strong><span><?= money($heroPicks[0]['price']) ?></span></div>
             </div>
             <?php endif; ?>
             <?php if (!empty($heroPicks[1])): ?>
             <div class="hero-card hero-card--top">
-                <img src="<?= e(product_img($heroPicks[1]['image'], 400)) ?>" alt="">
+                <img src="<?= e(product_img($heroPicks[1]['image'], 400)) ?>" width="168" height="190" alt="<?= e($heroPicks[1]['name']) ?>">
             </div>
             <?php endif; ?>
             <?php if (!empty($heroPicks[2])): ?>
             <div class="hero-card hero-card--bottom">
-                <img src="<?= e(product_img($heroPicks[2]['image'], 420)) ?>" alt="">
+                <img src="<?= e(product_img($heroPicks[2]['image'], 420)) ?>" width="182" height="205" alt="<?= e($heroPicks[2]['name']) ?>">
             </div>
             <?php endif; ?>
 

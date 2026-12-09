@@ -5,6 +5,7 @@ require_once __DIR__ . '/includes/functions.php';
 require_login();
 
 $page_title = 'Mon compte';
+$meta_robots = 'noindex, follow';
 $user = current_user();
 
 $stmt = db()->prepare('SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC');
@@ -31,7 +32,7 @@ include __DIR__ . '/includes/header.php';
     <div class="account-hero glass">
         <div class="account-avatar"><?= e(mb_strtoupper(mb_substr($user['name'], 0, 1))) ?></div>
         <div>
-            <h1>Bonjour, <?= e(explode(' ', $user['name'])[0]) ?></h1>
+            <p class="account-hello">Bonjour, <?= e(explode(' ', $user['name'])[0]) ?></p>
             <p><?= e($user['email']) ?> · Membre depuis <?= e(date('m/Y', strtotime(get_user_created_at($user['id'])))) ?></p>
         </div>
         <form method="post" action="<?= url('logout.php') ?>" style="margin-left:auto">

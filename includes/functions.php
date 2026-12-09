@@ -30,6 +30,29 @@ function money($value): string
     return number_format((float) $value, 0, ',', ' ') . ' DZD';
 }
 
+/** Absolute URL used for canonical and social tags. */
+function seo_url(string $path = ''): string
+{
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+    $host = preg_replace('/[^A-Za-z0-9.\-:]/', '', (string) ($_SERVER['HTTP_HOST'] ?? 'shopease.wasmer.app'));
+    if ($path === '') {
+        $path = strtok((string) ($_SERVER['REQUEST_URI'] ?? '/'), '?') ?: '/';
+    }
+    if ($path === '' || $path[0] !== '/') {
+        $path = '/' . ltrim($path, '/');
+    }
+    return ($https ? 'https' : 'http') . '://' . $host . $path;
+}
+
+/** JSON-LD block, safe to inline in <head>. */
+function ld_json(array $data): string
+{
+    return '<script type="application/ld+json">'
+        . json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)
+        . '</script>';
+}
+
 function product_img(string $url, int $width = 900): string
 {
     $base = strtok($url, '?') ?: $url;
@@ -648,7 +671,10 @@ function render_product_card(array $p): string
     return '<article class="product-card reveal" data-tilt data-id="' . (int) $p['id'] . '">'
         . '<div class="product-card__media">'
             . '<a href="' . e($href) . '" class="product-card__image">'
-                . '<img src="' . e(product_img($p['image'], 720)) . '" alt="' . e($p['name']) . '" loading="lazy">'
+                . '<img src="' . e(product_img($p['image'], 720)) . '"'
+                . ' srcset="' . e(product_img($p['image'], 360) . ' 360w, ' . product_img($p['image'], 720) . ' 720w, ' . product_img($p['image'], 1080) . ' 1080w') . '"'
+                . ' sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 280px"'
+                . ' width="720" height="750" alt="' . e($p['name']) . '" loading="lazy">'
             . '</a>'
             . $badge
             . '<button type="button" class="wish-btn' . ($wish ? ' is-active' : '') . '" data-wish="' . (int) $p['id'] . '" aria-label="Ajouter aux favoris">' . icon('heart', '', 18) . '</button>'

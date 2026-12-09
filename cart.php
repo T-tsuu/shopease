@@ -22,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $page_title = 'Mon panier';
+$meta_robots = 'noindex, follow';
 $items   = cart_items();
 $totals  = cart_totals();
 include __DIR__ . '/includes/header.php';

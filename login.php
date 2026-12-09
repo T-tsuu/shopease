@@ -7,6 +7,7 @@ if (is_logged_in()) {
 }
 
 $page_title = 'Connexion';
+$meta_robots = 'noindex, follow';
 $error = '';
 $email = '';
 

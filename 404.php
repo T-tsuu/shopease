@@ -6,6 +6,7 @@ http_response_code(404);
 require_once __DIR__ . '/includes/functions.php';
 
 $page_title = 'Page introuvable';
+$meta_robots = 'noindex, follow';
 $body_class = 'page-404';
 
 // A few suggestions, but the page still works if the database is unavailable.

@@ -8,6 +8,7 @@ if (!cart_items()) {
 }
 
 $page_title  = 'Validation de commande';
+$meta_robots = 'noindex, follow';
 $user        = current_user();
 $items       = cart_items();
 $totals      = cart_totals();

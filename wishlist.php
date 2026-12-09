@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/functions.php';
 
 $page_title = 'Mes favoris';
+$meta_robots = 'noindex, follow';
 $items = wishlist_items();
 
 include __DIR__ . '/includes/header.php';

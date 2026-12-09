@@ -14,8 +14,32 @@ $user       = current_user();
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#070814">
     <meta name="description" content="<?= e($page_description ?? 'ShopEase — une boutique en ligne aux objets choisis, avec une expérience fluide et aérienne.') ?>">
+    <meta name="robots" content="<?= e($meta_robots ?? 'index, follow') ?>">
     <meta name="csrf-token" content="<?= e(CSRF_TOKEN) ?>">
     <title><?= e(isset($page_title) ? $page_title . ' · ShopEase' : 'ShopEase · Le shopping en apesanteur') ?></title>
+
+    <link rel="canonical" href="<?= e(seo_url($canonical_path ?? '')) ?>">
+    <meta property="og:type" content="<?= e($og_type ?? 'website') ?>">
+    <meta property="og:site_name" content="ShopEase">
+    <meta property="og:title" content="<?= e($page_title ?? 'ShopEase') ?>">
+    <meta property="og:description" content="<?= e($page_description ?? 'ShopEase — une boutique en ligne aux objets choisis, avec une expérience fluide et aérienne.') ?>">
+    <meta property="og:url" content="<?= e(seo_url($canonical_path ?? '')) ?>">
+    <meta property="og:image" content="<?= e($og_image ?? 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80') ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($page_title ?? 'ShopEase') ?>">
+    <meta name="twitter:description" content="<?= e($page_description ?? '') ?>">
+    <meta name="twitter:image" content="<?= e($og_image ?? 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80') ?>">
+
+    <?php
+    $graph = [
+        ['@type' => 'Organization', '@id' => seo_url('/#organization'), 'name' => 'ShopEase', 'url' => seo_url('/'), 'email' => 'bonjour@shopease.ma'],
+        ['@type' => 'WebSite', '@id' => seo_url('/#website'), 'url' => seo_url('/'), 'name' => 'ShopEase', 'publisher' => ['@id' => seo_url('/#organization')], 'inLanguage' => 'fr'],
+    ];
+    if (!empty($page_schema) && is_array($page_schema)) {
+        $graph = array_merge($graph, $page_schema);
+    }
+    echo ld_json(['@context' => 'https://schema.org', '@graph' => $graph]);
+    ?>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

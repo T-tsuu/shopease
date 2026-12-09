@@ -38,6 +38,17 @@ foreach ($categories as $cat) {
     if ($cat['slug'] === $category) { $activeCategory = $cat; break; }
 }
 
+// Unique metadata per real catalogue view; filtered/sorted URLs canonicalise to a clean view.
+$canonical_path = 'shop.php';
+if ($activeCategory) {
+    $page_title = $activeCategory['name'];
+    $page_description = $activeCategory['description'] ?: 'Découvrez la sélection ' . $activeCategory['name'] . ' de ShopEase.';
+    $canonical_path = 'shop.php?category=' . rawurlencode($activeCategory['slug']);
+} elseif ($search !== '') {
+    $page_title = 'Recherche : ' . $search;
+    $page_description = 'Résultats de recherche pour « ' . $search . ' » dans la boutique ShopEase.';
+}
+
 include __DIR__ . '/includes/header.php';
 
 /** Build a URL with one filter removed. */

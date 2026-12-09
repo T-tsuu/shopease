@@ -8,6 +8,7 @@ $product = $slug !== '' ? get_product_by_slug($slug) : null;
 if (!$product) {
     http_response_code(404);
     $page_title = 'Produit introuvable';
+    $meta_robots = 'noindex, follow';
     include __DIR__ . '/includes/header.php';
     ?>
     <div class="container page-top">
@@ -24,8 +25,11 @@ if (!$product) {
 }
 
 $page_title = $product['name'];
-$page_description = e($product['short_description']);
+$page_description = (string) $product['short_description']; // header.php escapes it once
 $body_class = 'page-product';
+$canonical_path = 'product.php?slug=' . rawurlencode($product['slug']);
+$og_type = 'product';
+
 
 $gallery = json_decode((string) $product['gallery'], true);
 if (!is_array($gallery) || !$gallery) {
@@ -34,6 +38,41 @@ if (!is_array($gallery) || !$gallery) {
 $reviews = get_reviews((int) $product['id']);
 $related = related_products($product, 4);
 $wished  = wishlist_has((int) $product['id']);
+
+$og_image = product_img($product['image'], 1200);
+$page_schema = [
+    [
+        '@type' => 'Product',
+        '@id' => seo_url($canonical_path . '#product'),
+        'name' => $product['name'],
+        'description' => trim(strip_tags((string) $product['description'])),
+        'image' => array_map(fn($img) => product_img($img, 1200), $gallery),
+        'sku' => $product['sku'],
+        'brand' => ['@type' => 'Brand', 'name' => 'ShopEase'],
+        'offers' => [
+            '@type' => 'Offer',
+            'url' => seo_url($canonical_path),
+            'priceCurrency' => 'DZD',
+            'price' => (string) $product['price'],
+            'availability' => (int) $product['stock'] > 0
+                ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        ],
+        'aggregateRating' => [
+            '@type' => 'AggregateRating',
+            'ratingValue' => (string) $product['rating'],
+            'reviewCount' => (string) count($reviews),
+        ],
+    ],
+    [
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => seo_url('/')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Boutique', 'item' => seo_url('shop.php')],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $product['category_name'], 'item' => seo_url('shop.php?category=' . rawurlencode($product['category_slug']))],
+            ['@type' => 'ListItem', 'position' => 4, 'name' => $product['name']],
+        ],
+    ],
+];
 
 include __DIR__ . '/includes/header.php';
 ?>

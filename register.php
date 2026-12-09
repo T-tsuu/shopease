@@ -7,6 +7,7 @@ if (is_logged_in()) {
 }
 
 $page_title = 'Créer un compte';
+$meta_robots = 'noindex, follow';
 $errors = [];
 $old = ['name' => '', 'email' => '', 'phone' => ''];
 $acceptTerms = false;

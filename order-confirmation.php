@@ -19,6 +19,7 @@ if ($orderId) {
 }
 
 $page_title = 'Commande confirmée';
+$meta_robots = 'noindex, follow';
 include __DIR__ . '/includes/header.php';
 ?>
 

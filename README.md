@@ -45,6 +45,10 @@ Ouvrez [`docs/codebase-map.html`](docs/codebase-map.html) dans un navigateur : c
 
 [`docs/SECURITY.md`](docs/SECURITY.md) documente l'audit (limitations de débit, rotation de session, cookies, en-têtes, CSRF, XSS), ce qui a été corrigé et ce qui reste à faire avant une mise en production réelle.
 
+## SEO
+
+[`docs/SEO.md`](docs/SEO.md) documente l'audit SEO (canonical, noindex, métadonnées uniques, JSON-LD, Open Graph, sitemap dynamique, images) et ce qui a été corrigé.
+
 ## Fonctionnalités
 
 - Accueil avec hero animé, catégories, sélection et nouveautés
@@ -70,6 +74,7 @@ terms.php, privacy.php, 404.php            → pages (PHP)
 add-to-cart.php, update-cart.php,
 wishlist-toggle.php, newsletter.php        → endpoints JSON
 router.php + .htaccess                     → 404 + blocage des fichiers cachés
+sitemap.php                                → sitemap XML généré depuis la base
 includes/config.php, db.php, functions.php,
 security.php, header.php, footer.php       → noyau réutilisable
 assets/css/style.css                       → design system
